@@ -49,7 +49,11 @@ public sealed unsafe class DataShelf<T> : IDisposable where T : unmanaged
     public int AliveCount { get; private set; }
     /// <summary>Number of live slots currently marked dirty.</summary>
     public int DirtyCount { get; private set; }
-    /// <summary>Current raw allocation address for diagnostics; zero after disposal.</summary>
+    /// <summary>
+    /// Returns the raw native allocation address. This unsafe escape hatch bypasses handle validation;
+    /// callers must enforce bounds, exclusive access, and lifetime. The address becomes invalid after
+    /// capacity growth or disposal; zero is returned after disposal.
+    /// </summary>
     public nint BaseAddress => IsDisposed ? 0 : (nint)_baseAddress;
     /// <summary>Current buddy-block extent in bytes; retained as a size diagnostic after disposal.</summary>
     public long AllocatedBytes => checked((long)_allocationSize);
