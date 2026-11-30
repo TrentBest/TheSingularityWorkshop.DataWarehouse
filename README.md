@@ -116,7 +116,11 @@ The [DataWarehouse benchmark laboratory](https://github.com/TrentBest/TheSingula
 - [DataShelf lifecycle sequence](docs/UML/DataShelf-Lifecycle.md)
 - [Documentation inventory and diagram status](docs/DocumentationInventory.md)
 
-## 06 Theory and implementation
+## 06 Experiences and applied scenarios
+
+- [Warehouse Studio — Interactive Operations Experience](docs/Experience/Warehouse-Studio-Interactive-Operations-Experience.md) — planned playable logistics puzzle and package-proof roadmap; not an implemented game or adapter.
+
+## 07 Theory and implementation
 
 - [SURPS sourcebooks — warehouses and data centers across time and space](docs/SURPS/README.md)
 - [Visual assets](docs/assets/)
