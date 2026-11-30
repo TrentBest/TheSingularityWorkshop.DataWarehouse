@@ -15,7 +15,7 @@
 - Separate alive and dirty bitmaps, each using one bit per slot.
 - Alive and dirty counters.
 - The shelf identity used to reject handles from other shelves.
-- A public `BaseAddress` diagnostic property returning the current allocation address as `nint`. It is an unsafe escape hatch, not a supported record-access API.
+- A public `BaseAddress` property returning the current allocation address as `nint`. This is an unsafe escape hatch that bypasses handle validation; callers are responsible for bounds, exclusive access, and lifetime. It is not a supported record-access API.
 - `AllocatedBytes`, the current buddy-block extent. It remains the last extent value after disposal as a size diagnostic.
 - `PayloadBytes`, the logical `Capacity × sizeof(T)` payload size, excluding buddy-block rounding.
 - `MetadataBytes`, the element storage occupied by the free-slot and generation arrays plus the alive and dirty bitmap arrays. It excludes CLR array/object headers and lake allocator metadata.
@@ -62,7 +62,7 @@ DataWarehouse is deliberately security-agnostic. It stores records and maintains
 - Existing handles remain valid because shelf ID, slot indexes, and generations are preserved.
 - The old lake page block is returned after the new pointer and metadata are committed.
 
-**Critical lifetime rule:** every ref and raw address obtained before growth becomes invalid after growth. The caller must stop all workers and ensure no outstanding ref or pointer is in use before calling `EnsureCapacity`. The shelf does not attempt to detect escaped refs.
+**Critical lifetime rule:** every ref and raw address obtained before growth becomes invalid after growth. This includes `BaseAddress` and any pointer derived from it. The caller must stop all workers and ensure no outstanding ref or pointer is in use before calling `EnsureCapacity`. The shelf does not attempt to detect escaped refs.
 
 Growth can temporarily require both old and new blocks to be available. If the lake cannot allocate the replacement, the existing shelf remains unchanged and the allocation failure propagates.
 
@@ -76,7 +76,7 @@ Growth can temporarily require both old and new blocks to be available. If the l
 - `TryFree` returns false when the handle is not currently alive.
 - Reuse increments the slot generation, so the old handle no longer validates.
 - `GetRef` marks a slot dirty when the ref is requested. The shelf cannot observe subsequent writes through the returned ref.
-- `BaseAddress` returns zero after disposal. Any previously copied pointer remains unsafe and must not be used.
+- `BaseAddress` returns zero after disposal. It bypasses handle validation and provides no bounds, synchronization, or lifetime protection. Any previously copied pointer remains unsafe and must not be used after growth or disposal.
 - `AllocatedBytes` reports the last block extent, not live lake usage after disposal. Use `DataLake.AllocatedBytes` for current active shelf-allocation bytes. `PayloadBytes` and `MetadataBytes` remain capacity-based diagnostics; the latter counts managed array element storage, not CLR object headers or allocator metadata.
 
 ## 05 Concurrency and worker ownership
