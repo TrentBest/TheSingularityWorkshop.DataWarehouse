@@ -44,7 +44,7 @@ public sealed unsafe class DataShelf<T> : IDisposable where T : unmanaged
     /// </summary>
     public long MetadataBytes => checked(
         ((long)_freeSlots.Length + _generations.Length) * sizeof(int) +
-        (long)(_alive.Length + _dirty.Length) * sizeof(ulong));
+        ((long)_alive.Length + _dirty.Length) * sizeof(ulong));
     /// <summary>Number of currently allocated live slots.</summary>
     public int AliveCount { get; private set; }
     /// <summary>Number of live slots currently marked dirty.</summary>
@@ -238,7 +238,6 @@ public sealed unsafe class DataShelf<T> : IDisposable where T : unmanaged
         return true;
     }
 
-    /// <summary>Copies dirty slot indexes into the caller-provided buffer; returns the count written.</summary>
     /// <summary>Copies dirty slot indexes in ascending order into the destination and returns the number written.</summary>
     public int CopyDirtySlots(Span<int> destination)
     {
