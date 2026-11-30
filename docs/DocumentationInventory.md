@@ -32,6 +32,7 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 | Benchmark evidence | Implemented separately | Named workloads and CI artifacts live in the benchmark repository |
 | Deployment diagram | Not applicable | Current library is an in-process .NET component |
 | MicroBundle views | Not applicable | No MicroBundle dependency or contract in this repository |
+| Warehouse Studio experience brief | Planned | Player-facing logistics puzzle, deterministic bad-layout scenario, package boundaries, and first vertical-slice acceptance; design proposal, not an implemented game or adapter |
 | SURPS domain sourcebooks | Implemented (growing collection) | Warehouse, data-center, extreme-environment, archetype, and eight-site LOD 3–4 facility-atlas coverage; separate from library implementation |
 | SURPS facility diagrams | Implemented (authored static Mermaid) | Conceptual site plans, operational flows, dependency maps, and failure propagation for six constructed settings; not engineering drawings |
 | SURPS facility scenario packs | Implemented (constructed scenario data) | Four facility packs with stock snapshots, staffing and authority, schedules, incidents, invariants, and outcome measures; values are illustrative |
