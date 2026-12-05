@@ -7,7 +7,7 @@ This is the modular learning path for the storage and retrieval problems owned b
 | Chapter | Subject | Status |
 |---|---|---|
 | [01 — Fixed records, shelves, and side-band state](01-Fixed-Records-Shelves-and-Sideband-State.md) | Why fixed-size records and external lifecycle/change metadata form a useful storage model | Source-checked; implementation and tests verified at `8d6ca600f4854ec1fddc33a862d840c2846a9658` |
-| 02 — Pages, alignment, and shared regions | Page geometry, buddy allocation, fragmentation, reuse, and reclamation | Planned |
+| [02 — Pages, alignment, and shared regions](02-Pages-Alignment-and-Shared-Regions.md) | Page geometry, buddy allocation, fragmentation, reuse, and reclamation | Source-checked; allocator contract tests pass on implementation revision `1b0a54084c6359b9b382b276d8033048592d381a` |
 | 03 — Handles, generations, and lifetime | Process-local identity, stale-handle rejection, growth, and raw-reference hazards | Planned |
 | 04 — Dirty tracking and change discovery | Side-band bitmaps, enumeration, density, and consumer acknowledgement | Planned |
 | 05 — Concurrency and ownership boundaries | Independent shelf ownership, serialized allocation, and quiescent operations | Planned |
