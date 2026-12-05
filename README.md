@@ -11,6 +11,10 @@
 [![Last commit](https://img.shields.io/github/last-commit/TrentBest/TheSingularityWorkshop.DataWarehouse/development)](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commits/development)
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/workflows/sith-policy.yml)
+
+**[Enter the Memory Observatory](https://trentbest.github.io/TheSingularityWorkshop.DataWarehouse/)** — walk through the lake, typed shelves, handles, and side-band trackers in an interactive architecture experience.
+
+The visualization is conceptual rather than live telemetry or a byte-accurate memory map; the source, tests, and architecture documentation remain authoritative.
 **A platform-neutral, page-aligned unmanaged data store designed for direct, predictable access.**
 
 ## 00 Identity
