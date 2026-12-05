@@ -246,6 +246,8 @@ public sealed unsafe class DataShelf<T> : IDisposable where T : unmanaged
     public int CopyDirtySlots(Span<int> destination)
     {
         ThrowIfDisposed();
+        if (destination.IsEmpty || DirtyCount == 0) return 0;
+
         var written = 0;
         for (var wordIndex = 0; wordIndex < _dirty.Length && written < destination.Length; wordIndex++)
         {
