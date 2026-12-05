@@ -16,6 +16,7 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 | README / quick start | Implemented | Product identity, rationale, example, scope, verification path |
 | Architecture and domain model | Implemented (source-checked) | Vocabulary, ownership topology, type responsibilities, memory model, lifecycle, concurrency, non-goals |
 | DataLake allocation contract | Implemented (source-checked) | Shared backing regions, buddy page allocation/splitting/coalescing, clearing, active/reserved accounting, reuse, deferred disposal |
+| Theory chapter 02 — pages, alignment, and shared regions | Implemented (source-checked) | Explains page geometry, buddy allocation, splitting/coalescing, fragmentation, region reuse, deferred disposal, growth relocation, verification, and open measurement questions |
 | DataHandle identity contract | Implemented (source-checked) | Shelf/slot/generation validation, stale-handle prevention, generation retirement, lifetime and security boundary |
 | DataLake region-allocation lifecycle | Source-checked | Region creation, buddy allocation, reclamation/coalescing, region reuse, deferred disposal |
 | Record design and memory patterns | Implemented | Fixed-layout unmanaged records, compact state, AoS/SoA patterns, handles, dirty processing, metadata cost, growth and lifetime |
