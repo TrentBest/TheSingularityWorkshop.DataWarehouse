@@ -109,9 +109,9 @@ The [DataWarehouse benchmark laboratory](https://github.com/TrentBest/TheSingula
 
 ## 05 Architecture and contracts
 
+- [Theory learning path](docs/theory/README.md) — modular, source-grounded chapters explaining the storage model
 - [Architecture and complete domain model](docs/Architecture-and-Domain.md)
 - [DataLake allocation and ownership contract](docs/api/DataLake.md)
-- [DataLake region-allocation lifecycle](docs/UML/DataLake-Region-Allocation.md)
 - [DataLake region-allocation lifecycle](docs/UML/DataLake-Region-Allocation.md)
 - [DataHandle identity and validity contract](docs/api/DataHandle.md)
 - [Fixed-record design and memory patterns](docs/Record-Design-and-Memory-Patterns.md)
