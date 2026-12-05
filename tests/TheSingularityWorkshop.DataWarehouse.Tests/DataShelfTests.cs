@@ -315,6 +315,26 @@ public sealed class DataShelfTests
         Assert.Equal(0, one[0]);
     }
 
+    [Fact]
+    public void CopyDirtySlots_WhenEveryLiveSlotIsCleanReturnsImmediately()
+    {
+        using var warehouse = new DataWarehouse();
+        using var shelf = warehouse.CreateShelf<Record>(4096);
+        Assert.True(shelf.TryAllocate(out var first));
+        Assert.True(shelf.TryAllocate(out var second));
+        Assert.True(shelf.MarkClean(first));
+        Assert.True(shelf.MarkClean(second));
+        Assert.Equal(0, shelf.DirtyCount);
+
+        Span<int> destination = stackalloc int[2];
+        destination[0] = 123;
+        destination[1] = 456;
+
+        Assert.Equal(0, shelf.CopyDirtySlots(destination));
+        Assert.Equal(123, destination[0]);
+        Assert.Equal(456, destination[1]);
+    }
+
     [Theory]
     [InlineData(63)]
     [InlineData(64)]
