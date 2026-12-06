@@ -1,0 +1,147 @@
+name: DataWarehouse Pages
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Authorize publication of the validated Memory Observatory'
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: datawarehouse-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Assemble and validate Memory Observatory
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Check out DataWarehouse source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Assemble and validate the static experience
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+          SOURCE_REF: ${{ github.ref }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          SERVER_URL: ${{ github.server_url }}
+          REPOSITORY: ${{ github.repository }}
+          WORKFLOW: ${{ github.workflow }}
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp -R site/. _site/
+          python - <<'PY'
+          import json
+          import os
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import unquote, urlsplit
+
+          root = Path("_site").resolve()
+          entry = root / "index.html"
+          if not entry.is_file() or entry.stat().st_size == 0:
+              raise SystemExit("FAIL: missing or empty site/index.html")
+
+          class Audit(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.lang = False
+                  self.h1 = 0
+                  self.main = 0
+                  self.ids = set()
+                  self.errors = []
+                  self.local = []
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  if tag == "html":
+                      self.lang = bool(values.get("lang"))
+                  if tag == "h1":
+                      self.h1 += 1
+                  if tag == "main":
+                      self.main += 1
+                  if values.get("id"):
+                      key = values["id"]
+                      if key in self.ids:
+                          self.errors.append(f"duplicate id: {key}")
+                      self.ids.add(key)
+                  if tag == "img" and values.get("alt") is None:
+                      self.errors.append("image missing alt text")
+                  if tag == "a":
+                      href = values.get("href") or ""
+                      parsed = urlsplit(href)
+                      if parsed.scheme and parsed.scheme not in ("https", "mailto"):
+                          self.errors.append(f"unsupported link scheme: {href}")
+                      elif not parsed.scheme and not parsed.netloc and parsed.path:
+                          self.local.append(unquote(parsed.path))
+                      if values.get("target") == "_blank":
+                          rel = (values.get("rel") or "").lower().split()
+                          if not {"noopener", "noreferrer"}.issubset(rel):
+                              self.errors.append(f"unsafe target=_blank link: {href}")
+
+          audit = Audit()
+          audit.feed(entry.read_text(encoding="utf-8"))
+          audit.close()
+          if not audit.lang:
+              audit.errors.append("html element must declare lang")
+          if audit.h1 != 1:
+              audit.errors.append(f"expected exactly one h1, found {audit.h1}")
+          if audit.main != 1:
+              audit.errors.append(f"expected exactly one main landmark, found {audit.main}")
+          for relative in audit.local:
+              target = (entry.parent / relative).resolve()
+              if root not in target.parents and target != root:
+                  audit.errors.append(f"local link escapes site root: {relative}")
+              elif not target.is_file():
+                  audit.errors.append(f"local link target missing: {relative}")
+          if audit.errors:
+              raise SystemExit("\n".join("FAIL: " + error for error in audit.errors))
+
+          record = {
+              "schema": "datawarehouse.pages-build.v1",
+              "repository": os.environ["REPOSITORY"],
+              "sourceRef": os.environ["SOURCE_REF"],
+              "sourceSha": os.environ["SOURCE_SHA"],
+              "workflow": os.environ["WORKFLOW"],
+              "runId": os.environ["RUN_ID"],
+              "runAttempt": int(os.environ["RUN_ATTEMPT"]),
+              "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
+              "experience": "Memory Observatory",
+              "verification": "static HTML structure and local-link audit"
+          }
+          (root / "build.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          (root / ".nojekyll").touch()
+          print(f"PASS: Memory Observatory validated ({len(audit.ids)} unique IDs, {len(audit.local)} local links).")
+          PY
+          test -s _site/index.html
+          test -s _site/build.json
+          grep -F 'datawarehouse.pages-build.v1' _site/build.json
+
+      - name: Upload the validated Pages artifact
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # pinned commit SHA
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/development' && inputs.deploy == true
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/deploy-pages.yml@1f47f5b2a3e806ba0ab70fcc2d5ca53e48bdabdf
