@@ -24,3 +24,6 @@ This policy does not grant blanket permission to publish, force-push, replace a 
 - Do not claim a build, test, release, or integration succeeded without current evidence.
 - Do not discard useful work merely because a branch is old or divergent. Reconcile it and report exact safe-to-delete candidates; the owner performs deletion.
 - Prefer implementation and verifiable results over speculative plans.
+## Shared documentation and domain-experience contract
+
+Follow the canonical [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md). DataWarehouse owns page-aligned shelves, storage/query primitives, extrinsic lifecycle/change tracking, and the storage-engine guarantees it can prove. Use domain-native analogies to teach those mechanisms, but state where each analogy stops matching the implementation. Keep Big-O complexity, benchmark measurements, and wall-clock guarantees distinct; every performance claim must identify its workload, environment, configuration, and source revision. DataWarehouse does not absorb consumer identity, authorization, provenance, durability policy, or domain-specific workflows.
