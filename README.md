@@ -13,6 +13,15 @@
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/workflows/sith-policy.yml)
 
+## Branch policy
+
+This repository follows the two-branch Sith policy:
+
+- **`development`** is the active integration branch for current source, dependency integration, builds, tests, and documentation.
+- **`master`** is the release-aligned branch and preserves the last published/released state. It is not the place for ongoing development work.
+
+Keep routine changes on `development`. Promotion to `master`, package publication, releases, and deployments are separate governed actions and are never implied by a passing build.
+
 **[Enter the Memory Observatory](https://trentbest.github.io/TheSingularityWorkshop.DataWarehouse/)** — walk through the lake, typed shelves, handles, and side-band trackers in an interactive architecture experience.
 
 The visualization is conceptual rather than live telemetry or a byte-accurate memory map; the source, tests, and architecture documentation remain authoritative.
