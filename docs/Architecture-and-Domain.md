@@ -62,6 +62,8 @@ Shelf creation is exception-conscious: if warehouse disposal wins the creation r
 
 It does not provide record lookup by key, transactions, schema evolution, or query execution.
 
+The current CPU/native boundary is intentional. The [host/device resource-region lifetime design](design/Host-Device-Resource-Region-Lifetime.md) records requirements for a future provider/lease seam; it is a design contract only, not an implemented GPU capability.
+
 ### DataLake
 
 - Owns one or more aligned native backing regions.
