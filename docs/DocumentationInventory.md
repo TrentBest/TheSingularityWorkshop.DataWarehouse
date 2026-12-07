@@ -15,6 +15,7 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 |---|---|---|
 | README / quick start | Implemented | Product identity, rationale, example, scope, verification path |
 | Architecture and domain model | Implemented (source-checked) | Vocabulary, ownership topology, type responsibilities, memory model, lifecycle, concurrency, non-goals |
+| DataWarehouse aggregate ownership and factory contract | Implemented (source-checked) | Shared-lake ownership, shelf creation and registration, individual unregistration, race handling, reverse-order aggregate disposal |
 | DataLake allocation contract | Implemented (source-checked) | Shared backing regions, buddy page allocation/splitting/coalescing, clearing, active/reserved accounting, reuse, deferred disposal |
 | Theory chapter 02 — pages, alignment, and shared regions | Implemented (source-checked) | Explains page geometry, buddy allocation, splitting/coalescing, fragmentation, region reuse, deferred disposal, growth relocation, verification, and open measurement questions |
 | DataHandle identity contract | Implemented (source-checked) | Shelf/slot/generation validation, stale-handle prevention, generation retirement, lifetime and security boundary |
@@ -22,8 +23,9 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 | Record design and memory patterns | Implemented | Fixed-layout unmanaged records, compact state, AoS/SoA patterns, handles, dirty processing, metadata cost, growth and lifetime |
 | DataShelf API and operational contract | Implemented | Operation semantics, dirty-slot-to-handle resolution, failure behavior, complexity, dynamic capacity growth, relocation/lifetime, tests, concurrency caveat |
 | Class/type diagram | Planned | Show public types and ownership without inventing relationships |
-| Type neighborhood pages | Partial | DataLake, DataHandle, and DataShelf contracts documented; DataWarehouse public factory/disposal contract is covered in the architecture page |
+| Type neighborhood pages | Implemented | DataWarehouse, DataLake, DataHandle, and DataShelf contracts have dedicated API pages |
 | DataShelf lifecycle sequence | Source-checked | Allocate, mutable access, dirty marking, clean, free, generation change, and capacity growth |
+| DataWarehouse ownership lifecycle | Source-checked | Shelf creation, shared-lake allocation, individual unregistration, reverse-order disposal, and final lake closure |
 | Lifecycle/state transitions | Source-checked | Alive/dirty/generation changes for the current implementation |
 | Data-flow / memory-layout diagram | Source-checked conceptual view | README illustration of shared regions, buddy page blocks, typed shelves, and side-band metadata; not a byte-accurate layout |
 | Use cases | Planned | Fixed-size records, dirty-slot processing, slot reuse |
