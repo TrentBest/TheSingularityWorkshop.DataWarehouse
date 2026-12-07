@@ -90,7 +90,29 @@ End with direct routes to source, tests, invariant coverage, benchmark reports, 
 - Show build, test, Pages-artifact, and deployment states separately. A successful artifact build is not a deployment.
 - Keep direct source and test links close to the feature they substantiate.
 
-## 05 — Proof and acceptance
+## 05 — Cinematic and navigation alignment
+
+The shared [StoryBuilder Repository Cinematic and Navigation Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md) is the cross-repository reference. The Observatory's domain-specific interpretation is:
+
+### Opening sequence (target 20–45 seconds)
+
+1. **Threshold — the memory lake:** enter a dark, quiet field of aligned regions; introduce the question, “Where does a record live, and how does its identity survive change?”
+2. **Reveal — allocation:** a large free page block splits into a smaller buddy run; label the lake as the shared native-region owner.
+3. **Demonstration — one record lifetime:** a slot is allocated, mutated, marked dirty, cleaned, freed, and reused with a new generation. Make stale-handle rejection the visual payoff.
+4. **Identity — Memory Infrastructure Chamber:** name DataWarehouse and state its promise: fixed-record storage with explicit allocation, identity, and lifetime.
+5. **Invitation — take the console:** hand control to the visitor and open the interactive Observatory.
+
+The sequence is a deterministic browser teaching simulation, not a live allocator, process-memory inspector, or GPU-rendered scene. Every beat needs captions/text equivalents. Do not autoplay sound; the opening must be complete and understandable without audio. Provide Skip and Replay, and respect reduced-motion preferences.
+
+### Navigation model
+
+Use a **storage-operations console** as the justified alternative to FPS/RPG navigation. This is an instrument for inspecting allocation and record lifecycle, not a traversable world. Visitors navigate by keyboard- and touch-accessible scene controls, architecture-layer tabs, and the lifecycle stepper. A selected scene should expose its action, state transition, consequence, and source/test evidence. No avatar, pointer capture, simulated walking, or world-pathfinding is implied.
+
+### Current implementation status
+
+The current Pages artifact has an interactive architecture-layer selector and a Previous/Next lifecycle stepper, but it does not yet implement the opening sequence, Skip/Replay, or direct scene navigation. Treat the cinematic and complete scene grammar above as the next experience milestone, not as shipped functionality. The current artifact's build/validation status is tracked separately by the Pages workflow.
+
+## 06 — Proof and acceptance
 
 The Observatory is ready for a public deployment candidate when:
 
