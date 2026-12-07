@@ -21,6 +21,7 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 | Theory chapter 03 — handles, generations, and lifetime | Implemented (source-checked) | Explains process-local shelf/slot/generation identity, stale-handle rejection, growth preservation, raw-ref invalidation, and ownership shutdown |
 | Theory chapter 04 — dirty tracking and change discovery | Implemented (source-checked) | Explains alive/dirty transitions, caller-buffer enumeration, acknowledgement semantics, complexity, and synchronization boundaries |
 | Theory chapter 05 — concurrency and ownership boundaries | Implemented (source-checked) | Explains independent-shelf parallelism, lake/warehouse synchronization, shared-shelf caller responsibility, and quiescent growth/disposal |
+| Theory chapter 06 — measuring memory systems | Implemented (source-checked) | Explains workload equivalence, benchmark overhead, raw evidence quality, reproducibility, and evidence-gated optimization |
 | DataHandle identity contract | Implemented (source-checked) | Shelf/slot/generation validation, stale-handle prevention, generation retirement, lifetime and security boundary |
 | DataLake region-allocation lifecycle | Source-checked | Region creation, buddy allocation, reclamation/coalescing, region reuse, deferred disposal |
 | Record design and memory patterns | Implemented | Fixed-layout unmanaged records, compact state, AoS/SoA patterns, handles, dirty processing, metadata cost, growth and lifetime |
