@@ -18,6 +18,8 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 | DataWarehouse aggregate ownership and factory contract | Implemented (source-checked) | Shared-lake ownership, shelf creation and registration, individual unregistration, race handling, reverse-order aggregate disposal |
 | DataLake allocation contract | Implemented (source-checked) | Shared backing regions, buddy page allocation/splitting/coalescing, clearing, active/reserved accounting, reuse, deferred disposal |
 | Theory chapter 02 — pages, alignment, and shared regions | Implemented (source-checked) | Explains page geometry, buddy allocation, splitting/coalescing, fragmentation, region reuse, deferred disposal, growth relocation, verification, and open measurement questions |
+| Theory chapter 03 — handles, generations, and lifetime | Implemented (source-checked) | Explains process-local shelf/slot/generation identity, stale-handle rejection, growth preservation, raw-ref invalidation, and ownership shutdown |
+| Theory chapter 04 — dirty tracking and change discovery | Implemented (source-checked) | Explains alive/dirty transitions, caller-buffer enumeration, acknowledgement semantics, complexity, and synchronization boundaries |
 | DataHandle identity contract | Implemented (source-checked) | Shelf/slot/generation validation, stale-handle prevention, generation retirement, lifetime and security boundary |
 | DataLake region-allocation lifecycle | Source-checked | Region creation, buddy allocation, reclamation/coalescing, region reuse, deferred disposal |
 | Record design and memory patterns | Implemented | Fixed-layout unmanaged records, compact state, AoS/SoA patterns, handles, dirty processing, metadata cost, growth and lifetime |
