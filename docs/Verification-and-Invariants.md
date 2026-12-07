@@ -94,7 +94,7 @@ The current test suite exercises:
 - Random allocate/free interleaving across multiple regions with live allocation overlap checks.
 - Concurrent creation/disposal of independent shelves and aggregate disposal racing new shelf creation.
 
-See `tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs`. The test suite currently concentrates on DataShelf behavior; dedicated DataLake and DataWarehouse contract suites would make the type boundaries clearer.
+Test sources: `tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs` covers shelf behavior and currently also contains DataWarehouse aggregate-lifecycle/race tests; `DataLakeContractTests.cs` covers shared-region allocation, deferred disposal, growth accounting, and region reuse; `DataLakeSizingTests.cs` covers pure sizing boundaries. The DataLake suite exists today; a separate `DataWarehouseContractTests.cs` would be a future organization improvement, not a missing test suite.
 
 ## 04 Remaining verification before declaring the domain complete
 
@@ -110,13 +110,14 @@ Concurrent mutation of one shelf remains unsupported and requires external synch
 
 ## 05 Latest CI evidence
 
-The shared-page allocator and shelf-growth implementation was built and tested on .NET 10 at commit `84a9c2e63c3ea82544c7ddfc2f5eec7e09ddeb95`:
+The source/test revision `b427936f62ff1d1ffc3855d946faacc68511542f` was built and tested on .NET 10.0.15 / SDK 10.0.404:
 
-- Ubuntu latest: 55 passed, 0 failed, 0 skipped.
-- Windows latest: 55 passed, 0 failed, 0 skipped.
-- Sith branch-policy workflow: passed for the same commit.
+- [DataWarehouse Tests run 47762396282](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47762396282): Ubuntu latest **101 passed, 0 failed, 0 skipped**; Windows latest **101 passed, 0 failed, 0 skipped**.
+- Both builds completed with **0 warnings and 0 errors**. This includes the async conversion of the warehouse-disposal race test; the previous xUnit1031 blocking-task warning is no longer present.
+- [Sith Policy run 47762396348](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47762396348): passed; the repository remains on exactly `development` and `master`.
+- [DataWarehouse Pages run 47762396926](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47762396926): Memory Observatory assembled, validated, and uploaded as a Pages artifact. The `deploy` job was skipped; no public deployment is claimed.
 
-Subsequent commits changed only documentation/inventory content; the source and test tree is unchanged from the verified revision.
+The current `development` head may advance through documentation-only commits after this evidence revision. Recheck exact-head workflows whenever source, tests, or the Pages artifact changes; do not treat these runs as proof for later code changes.
 
 ## 06 Evidence rules
 
