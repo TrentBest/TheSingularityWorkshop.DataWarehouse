@@ -11,7 +11,7 @@ This is the modular learning path for the storage and retrieval problems owned b
 | [03 — Handles, generations, and lifetime](03-Handles-Generations-and-Lifetime.md) | Process-local identity, stale-handle rejection, growth, and raw-reference hazards | Source-checked |
 | [04 — Dirty tracking and change discovery](04-Dirty-Tracking-and-Change-Discovery.md) | Side-band bitmaps, enumeration, density, and consumer acknowledgement | Source-checked |
 | [05 — Concurrency and ownership boundaries](05-Concurrency-and-Ownership-Boundaries.md) | Independent shelf ownership, serialized allocation, quiescent growth/disposal, and caller synchronization | Source-checked |
-| 06 — Measuring memory systems | Reproducible benchmarks, workload equivalence, memory accounting, and evidence quality | Planned; see the [benchmark laboratory](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse) |
+| [06 — Measuring memory systems](06-Measuring-Memory-Systems.md) | Reproducible benchmarks, workload equivalence, memory accounting, and evidence quality | Source-checked; benchmark evidence reviewed in the companion laboratory |
 
 ## How to use this book
 
