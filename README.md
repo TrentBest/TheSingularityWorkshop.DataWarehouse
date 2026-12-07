@@ -119,6 +119,7 @@ The [DataWarehouse benchmark laboratory](https://github.com/TrentBest/TheSingula
 
 ## 05 Architecture and contracts
 
+- [Memory Observatory StoryBuilder brief](docs/Experience/Memory-Observatory-StoryBuilder-Brief.md) — visitor journey, scene contracts, evidence routes, accessibility, and deployment acceptance
 - [Theory learning path](docs/theory/README.md) — modular, source-grounded chapters explaining the storage model
 - [Architecture and complete domain model](docs/Architecture-and-Domain.md)
 - [DataWarehouse aggregate ownership and factory contract](docs/api/DataWarehouse.md)
