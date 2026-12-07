@@ -113,6 +113,9 @@ jobs:
           if audit.main != 1:
               audit.errors.append(f"expected exactly one main landmark, found {audit.main}")
           for relative in audit.local:
+              # build.json is generated below from this exact run after the HTML audit.
+              if relative == "build.json":
+                  continue
               target = (entry.parent / relative).resolve()
               if root not in target.parents and target != root:
                   audit.errors.append(f"local link escapes site root: {relative}")
