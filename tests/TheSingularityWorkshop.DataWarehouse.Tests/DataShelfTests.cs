@@ -735,7 +735,7 @@ public sealed class DataShelfTests
     }
 
     [Fact]
-    public void WarehouseDispose_RacingShelfCreationReturnsEveryAllocation()
+    public async Task WarehouseDispose_RacingShelfCreationReturnsEveryAllocation()
     {
         var warehouse = new DataWarehouse(4096, 16384);
         using var start = new ManualResetEventSlim(false);
@@ -761,7 +761,7 @@ public sealed class DataShelfTests
 
         start.Set();
         warehouse.Dispose();
-        Task.WaitAll(workers);
+        await Task.WhenAll(workers);
 
         Assert.Equal(0, warehouse.ShelfCount);
         Assert.Equal(0, warehouse.Lake.AllocatedBytes);
