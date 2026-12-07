@@ -68,6 +68,7 @@ jobs:
                   self.ids = set()
                   self.errors = []
                   self.local = []
+                  self.jazz_hands = False
               def handle_starttag(self, tag, attrs):
                   values = dict(attrs)
                   if tag == "html":
@@ -85,6 +86,11 @@ jobs:
                       self.errors.append("image missing alt text")
                   if tag == "a":
                       href = values.get("href") or ""
+                      if values.get("id") == "jazz-hands":
+                          if href == "https://trentbest.github.io/StoryBuilder/":
+                              self.jazz_hands = True
+                          else:
+                              self.errors.append("Jazz Hands signature must link to the StoryBuilder Pages experience")
                       parsed = urlsplit(href)
                       if parsed.scheme and parsed.scheme not in ("https", "mailto"):
                           self.errors.append(f"unsupported link scheme: {href}")
@@ -100,6 +106,8 @@ jobs:
           audit.close()
           if not audit.lang:
               audit.errors.append("html element must declare lang")
+          if not audit.jazz_hands:
+              audit.errors.append("missing visible Jazz Hands signature linking to StoryBuilder")
           if audit.h1 != 1:
               audit.errors.append(f"expected exactly one h1, found {audit.h1}")
           if audit.main != 1:
@@ -123,11 +131,11 @@ jobs:
               "runAttempt": int(os.environ["RUN_ATTEMPT"]),
               "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
               "experience": "Memory Observatory",
-              "verification": "static HTML structure and local-link audit"
+              "verification": "static HTML structure, Jazz Hands signature, and local-link audit"
           }
           (root / "build.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
           (root / ".nojekyll").touch()
-          print(f"PASS: Memory Observatory validated ({len(audit.ids)} unique IDs, {len(audit.local)} local links).")
+          print(f"PASS: Memory Observatory validated ({len(audit.ids)} unique IDs, {len(audit.local)} local links, Jazz Hands signature).")
           PY
           test -s _site/index.html
           test -s _site/build.json
