@@ -110,7 +110,9 @@ Use a **storage-operations console** as the justified alternative to FPS/RPG nav
 
 ### Current implementation status
 
-The current Pages artifact has an interactive architecture-layer selector and a Previous/Next lifecycle stepper, but it does not yet implement the opening sequence, Skip/Replay, or direct scene navigation. Treat the cinematic and complete scene grammar above as the next experience milestone, not as shipped functionality. The current artifact's build/validation status is tracked separately by the Pages workflow.
+The Pages source now implements the five-beat, silent browser arrival sequence with timed progression, manual Continue, Skip, Replay, Escape-to-skip, arrow-key beat navigation, and a reduced-motion mode that disables timed progression. The visitor can dismiss the arrival immediately and use direct station navigation for the five currently implemented architecture layers, alongside the lifecycle stepper. The opening is a deterministic teaching simulation, not live allocator or process telemetry.
+
+This is the first cinematic milestone—not the complete scene grammar described above. The region split/coalesce visualization, two-type shelf inspection, interactive stale-handle rejection, growth/relocation sequence, and ownership/shutdown sequence remain future work until they are implemented and tied to source/test evidence. The Pages workflow validates static structure and local links; it does not certify the cinematic's browser interaction or accessibility.
 
 ## 06 — Proof and acceptance
 
