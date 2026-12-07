@@ -124,6 +124,7 @@ The [DataWarehouse benchmark laboratory](https://github.com/TrentBest/TheSingula
 - [Architecture and complete domain model](docs/Architecture-and-Domain.md)
 - [DataWarehouse aggregate ownership and factory contract](docs/api/DataWarehouse.md)
 - [DataLake allocation and ownership contract](docs/api/DataLake.md)
+- [Host/device resource-region lifetime design](docs/design/Host-Device-Resource-Region-Lifetime.md) — future provider/lease contract; GPU interop is not implemented
 - [DataLake region-allocation lifecycle](docs/UML/DataLake-Region-Allocation.md)
 - [DataHandle identity and validity contract](docs/api/DataHandle.md)
 - [Fixed-record design and memory patterns](docs/Record-Design-and-Memory-Patterns.md)
