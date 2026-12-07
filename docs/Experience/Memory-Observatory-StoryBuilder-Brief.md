@@ -78,6 +78,7 @@ End with direct routes to source, tests, invariant coverage, benchmark reports, 
 ## 04 — Interaction and presentation contract
 
 - The experience is a responsive cockpit/observatory, not a conventional scrolling README.
+- Render the shared **👐 JAZZ HANDS** signature visibly on the page, link it to the StoryBuilder Pages experience, and keep its reduced-motion behavior intact.
 - Provide skip, replay, and direct scene navigation; no visitor should be trapped in a timed sequence.
 - Keyboard users must be able to reach every action and understand the current selection.
 - Reduced-motion preferences must suppress nonessential animation.
