@@ -1,20 +1,24 @@
+<p align="center"><a href="https://github.com/TrentBest/TheSingularityWorkshop.Visualize"><img src="https://raw.githubusercontent.com/TrentBest/TheSingularityWorkshop.Visualize/development/docs/assets/moniker.svg" alt="The Singularity Workshop" width="720" /></a></p>
+
 # DataWarehouse — aggregate ownership and factory contract
 
-## 01 — What
+## 00 — Identity
 
-`DataWarehouse` is the aggregate owner and factory for a shared `DataLake` and the typed `DataShelf<T>` instances created from it. It provides one place to configure the backing-region geometry, create shelves, observe active shelf ownership, and dispose the storage domain in a defined order.
+`DataWarehouse` is the aggregate owner and factory for a shared `DataLake` and the typed `DataShelf<T>` instances created from it. It provides one place to configure backing-region geometry, create shelves, observe active shelf ownership, and dispose the storage domain in a defined order.
 
 It is not a record query engine, object database, transaction manager, or persistence boundary.
 
-## 02 — Why
+## 01 — What
 
-A shelf needs two distinct kinds of ownership:
+The warehouse coordinates three ownership layers:
 
 - The lake owns native backing regions and the page allocator that suballocates them.
 - A shelf owns one active page-run allocation plus its managed slot metadata.
 - The warehouse coordinates the lifetime of all shelves created through its factory.
 
-Keeping these responsibilities separate allows several typed shelves to share backing regions without making the lake understand record types or the warehouse manage individual slots.
+## 02 — Why
+
+Keeping these responsibilities separate allows several typed shelves to share backing regions without making the lake understand record types or the warehouse manage individual slots. It also makes shutdown order explicit: shelves return their page runs before the lake releases native regions.
 
 ## 03 — How
 
@@ -127,3 +131,5 @@ The exact allocation and reclamation behavior is verified in the DataLake and Da
 The warehouse serializes its own shelf registration and aggregate disposal. The lake serializes region allocation and reclamation. These locks do not make an individual shelf safe for concurrent mutation. Callers must externally coordinate access to a shared shelf, and must quiesce all refs and raw addresses before capacity growth or disposal.
 
 The warehouse does not own consumer identity, authorization, provenance, persistence policy, serialization, schema evolution, transactions, or domain-specific workflows.
+
+<p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
