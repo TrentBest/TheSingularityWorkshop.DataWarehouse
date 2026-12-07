@@ -10,7 +10,7 @@ This is the modular learning path for the storage and retrieval problems owned b
 | [02 — Pages, alignment, and shared regions](02-Pages-Alignment-and-Shared-Regions.md) | Page geometry, buddy allocation, fragmentation, reuse, and reclamation | Source-checked; allocator contract tests pass on implementation revision `1b0a54084c6359b9b382b276d8033048592d381a` |
 | [03 — Handles, generations, and lifetime](03-Handles-Generations-and-Lifetime.md) | Process-local identity, stale-handle rejection, growth, and raw-reference hazards | Source-checked |
 | [04 — Dirty tracking and change discovery](04-Dirty-Tracking-and-Change-Discovery.md) | Side-band bitmaps, enumeration, density, and consumer acknowledgement | Source-checked |
-| 05 — Concurrency and ownership boundaries | Independent shelf ownership, serialized allocation, and quiescent operations | Planned |
+| [05 — Concurrency and ownership boundaries](05-Concurrency-and-Ownership-Boundaries.md) | Independent shelf ownership, serialized allocation, quiescent growth/disposal, and caller synchronization | Source-checked |
 | 06 — Measuring memory systems | Reproducible benchmarks, workload equivalence, memory accounting, and evidence quality | Planned; see the [benchmark laboratory](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse) |
 
 ## How to use this book
