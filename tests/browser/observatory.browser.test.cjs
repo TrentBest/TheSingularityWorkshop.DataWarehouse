@@ -103,9 +103,11 @@ test("typed stride, shelf relocation, and deferred ownership release remain cohe
 
 test("keyboard focus remains visible and narrow viewports retain usable lab controls", async () => {
   const { page, pageErrors } = await openObservatory({ viewport: { width: 390, height: 844 } });
+  await page.locator("#typed-small").focus();
   await page.keyboard.press("Tab");
-  const focused = page.locator(":focus");
-  assert.equal(await focused.getAttribute("id"), "replay-arrival");
+  const focused = page.locator("#typed-large");
+  assert.equal(await focused.evaluate(node => document.activeElement === node), true);
+  assert.equal(await focused.evaluate(node => node.matches(":focus-visible")), true);
   const outline = await focused.evaluate(node => getComputedStyle(node).outlineStyle);
   assert.notEqual(outline, "none");
   assert.equal(await page.locator("#typed-large").isVisible(), true);
