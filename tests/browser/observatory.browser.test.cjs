@@ -52,7 +52,7 @@ test("all five labs render and the architecture scene controls expose selection"
   assert.equal(await page.locator('[data-scene="shelf"]').getAttribute("aria-pressed"), "true");
   assert.match(await page.locator("#name").textContent(), /DataShelf/);
   await page.locator('[data-layer="handle"]').click();
-  assert.equal(await page.locator('[data-layer="handle"]').getAttribute("aria-pressed"), "true');
+  assert.equal(await page.locator('[data-layer="handle"]').getAttribute("aria-pressed"), "true");
   assert.deepEqual(pageErrors, []);
   await page.close();
 });
