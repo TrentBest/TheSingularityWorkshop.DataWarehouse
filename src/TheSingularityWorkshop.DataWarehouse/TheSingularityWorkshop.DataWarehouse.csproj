@@ -7,5 +7,17 @@
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);1591</NoWarn>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PackageId>TheSingularityWorkshop.DataWarehouse</PackageId>
+    <Authors>The Singularity Workshop</Authors>
+    <Description>A platform-neutral, page-aligned native memory substrate for fixed-size unmanaged records, shared buddy-managed regions, generation-checked handles, and side-band lifecycle tracking.</Description>
+    <PackageTags>memory;native-memory;fixed-records;data-structures;buddy-allocator;unmanaged;performance</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="" />
+  </ItemGroup>
 </Project>
