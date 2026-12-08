@@ -121,12 +121,14 @@ This is the fifth experience milestone, with allocation, handle identity, reloca
 The Observatory is ready for a public deployment candidate when:
 
 1. Every scene maps to a current source contract and test or is clearly marked conceptual.
-2. The interactive 16-page region model demonstrates split, allocate, free, and coalesce without implying live telemetry or claiming to reproduce a runtime region's exact geometry.
+2. The 16-page region model demonstrates split, allocate, free, and coalesce without implying live telemetry or claiming to reproduce a runtime region's exact geometry.
 3. The handle journey demonstrates generation-checked identity and stale-handle rejection.
-7. No performance statement appears without a named workload, environment, configuration, and source revision.
-8. Keyboard navigation, reduced motion, text equivalents, responsive layout, and skip/replay are verified.
-9. The Pages workflow validates the built artifact and emits source-SHA-bound build evidence.
-10. Deployment remains behind an explicit owner-authorized action; CI success never deploys by itself.
+4. The relocation lab demonstrates handle/payload preservation and borrowed-ref/raw-address invalidation.
+5. The ownership lab demonstrates individual unregistration, deferred region release, and aggregate shelf-before-lake shutdown.
+6. No performance statement appears without a named workload, environment, configuration, and source revision.
+7. Keyboard navigation, reduced motion, text equivalents, responsive layout, and skip/replay are verified.
+8. The Pages workflow validates the built artifact and emits source-SHA-bound build evidence.
+9. Deployment remains behind an explicit owner-authorized action; CI success never deploys by itself.
 
 ## StoryBuilder handoff
 
