@@ -39,7 +39,7 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 | Benchmark evidence | Implemented separately | Named workloads and CI artifacts live in the benchmark repository |
 | Deployment diagram | Not applicable | Current library is an in-process .NET component |
 | MicroBundle views | Not applicable | No MicroBundle dependency or contract in this repository |
-| Memory Observatory StoryBuilder brief | Implemented (experience contract) | Visitor journey, source-backed scene mapping, interaction/accessibility contract, evidence routes, and deployment acceptance; not a deployment claim |
+| Memory Observatory StoryBuilder brief | Implemented (experience contract) | Visitor journey, source-backed scene mapping, four deterministic interactive labs (allocation, identity, relocation, ownership), interaction/accessibility contract, evidence routes, and deployment acceptance; not a deployment claim |
 | Host/device resource-region lifetime design | Planned (design contract) | Defines required ownership, lease, completion, coherence, accounting, failure, and conformance-test invariants; no GPU interop API is implemented |
 | Warehouse Studio experience brief | Planned | Player-facing logistics puzzle, deterministic bad-layout scenario, package boundaries, and first vertical-slice acceptance; design proposal, not an implemented game or adapter |
 | SURPS domain sourcebooks | Implemented (growing collection) | Warehouse, data-center, extreme-environment, archetype, and eight-site LOD 3–4 facility-atlas coverage; separate from library implementation |
