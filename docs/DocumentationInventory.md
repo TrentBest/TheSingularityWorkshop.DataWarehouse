@@ -14,6 +14,7 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 | View / artifact | Status | Purpose / evidence |
 |---|---|---|
 | README / quick start | Implemented | Product identity, rationale, example, scope, verification path |
+| NuGet package metadata and pack validation | Implemented | Package identity, MIT license expression, repository provenance, package README, and CI-only package creation; no publication authorization implied |
 | Architecture and domain model | Implemented (source-checked) | Vocabulary, ownership topology, type responsibilities, memory model, lifecycle, concurrency, non-goals |
 | DataWarehouse aggregate ownership and factory contract | Implemented (source-checked) | Shared-lake ownership, shelf creation and registration, individual unregistration, race handling, reverse-order aggregate disposal |
 | DataLake allocation contract | Implemented (source-checked) | Shared backing regions, buddy page allocation/splitting/coalescing, clearing, active/reserved accounting, reuse, deferred disposal |
