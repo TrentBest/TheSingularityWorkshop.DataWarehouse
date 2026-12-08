@@ -110,14 +110,14 @@ Concurrent mutation of one shelf remains unsupported and requires external synch
 
 ## 05 Latest CI evidence
 
-The source/test revision `b427936f62ff1d1ffc3855d946faacc68511542f` was built and tested on .NET 10.0.15 / SDK 10.0.404:
+The exact current development revision `5cb9796ab22c14d43fca68df2758739867ae5e09` was verified on .NET 10:
 
-- [DataWarehouse Tests run 47762396282](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47762396282): Ubuntu latest **101 passed, 0 failed, 0 skipped**; Windows latest **101 passed, 0 failed, 0 skipped**.
-- Both builds completed with **0 warnings and 0 errors**. This includes the async conversion of the warehouse-disposal race test; the previous xUnit1031 blocking-task warning is no longer present.
-- [Sith Policy run 47762396348](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47762396348): passed; the repository remains on exactly `development` and `master`.
-- [DataWarehouse Pages run 47762396926](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47762396926): Memory Observatory assembled, validated, and uploaded as a Pages artifact. The `deploy` job was skipped; no public deployment is claimed.
+- [DataWarehouse Tests run 47986707785](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47986707785): Ubuntu **101 passed, 0 failed, 0 skipped**; Windows **101 passed, 0 failed, 0 skipped**. Both builds completed with **0 warnings and 0 errors**.
+- The Ubuntu test job also completed `dotnet pack` and uploaded `TheSingularityWorkshop.DataWarehouse.1.0.0.nupkg` as a package-validation artifact. This is build evidence only: the package was **not published**.
+- [Sith Policy run 47986707784](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47986707784): passed; the repository remains on exactly `development` and `master`.
+- [DataWarehouse Pages run 47986708222](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/47986708222): Memory Observatory assembled, validated, and uploaded as a Pages artifact. Validation includes required controls for all four interactive labs, inline JavaScript syntax checking, HTML structure, Jazz Hands signature, and local-link audit. The `deploy` job was skipped; no public deployment is claimed.
 
-The current `development` head may advance through documentation-only commits after this evidence revision. Recheck exact-head workflows whenever source, tests, or the Pages artifact changes; do not treat these runs as proof for later code changes.
+The four browser labs are deterministic teaching models, not live runtime telemetry. Pages validation checks their required markup and JavaScript syntax; it does not establish browser-level interaction, keyboard behavior, or accessibility conformance. The C# suite remains the authority for storage behavior.
 
 ## 06 Evidence rules
 
