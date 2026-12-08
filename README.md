@@ -8,6 +8,7 @@
 
 [![Tests](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/workflows/tests.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/workflows/tests.yml)
 [![Pages](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/workflows/pages.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/workflows/pages.yml)
+[![Browser acceptance](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/workflows/browser-tests.yml/badge.svg?branch=development)](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/workflows/browser-tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/TrentBest/TheSingularityWorkshop.DataWarehouse/development)](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commits/development)
 
@@ -109,11 +110,13 @@ agents.MarkClean(handle); // Acknowledge processing.
 agents.TryFree(handle);   // Reclaims the slot; old handles become invalid.
 ```
 
-Run the tests:
+Run the .NET contract tests:
 
 ```sh
 dotnet test tests/TheSingularityWorkshop.DataWarehouse.Tests/TheSingularityWorkshop.DataWarehouse.Tests.csproj -c Release
 ```
+
+The Memory Observatory also has a pinned Chromium acceptance suite covering its five browser labs, arrival and keyboard behavior, typed-slot calculations, relocation, and ownership shutdown. See [browser test source](tests/browser/observatory.browser.test.cjs) and the [Browser Tests workflow](.github/workflows/browser-tests.yml).
 
 The [DataWarehouse benchmark laboratory](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse) measures named access and lifecycle workloads. Its [current-source evidence review](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/blob/development/docs/DATAWAREHOUSE_FINDINGS_2026-12-07_RUN_47722467513.md) disqualifies several overhead-dominated microbenchmark rows; do not treat a green benchmark workflow as proof that every timing is valid.
 
