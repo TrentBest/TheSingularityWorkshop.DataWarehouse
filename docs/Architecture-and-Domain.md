@@ -78,8 +78,9 @@ It does not interpret record types, handles, alive/dirty state, or domain meanin
 
 ### DataShelf<T>
 
-- Stores one unmanaged record type in contiguous fixed-size slots within its current page run.
-- Uses `base + slot × sizeof(T)` addressing.
+- Stores one unmanaged record type per shelf in contiguous fixed-size slots within its current page run; different shelves may use different unmanaged `T` types.
+- Uses `base + slot × sizeof(T)` addressing, so the byte stride is determined by the closed generic record type.
+- Defines no built-in application record catalog; record layouts belong to consuming applications.
 - Allocates and frees slots through a LIFO free stack.
 - Validates handles using shelf identity, bounds, generation, and alive state.
 - Tracks alive and dirty state in separate bitmaps.
