@@ -38,6 +38,16 @@
 <div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/src/TheSingularityWorkshop.DataWarehouse/DataHandle.cs">HANDLE IDENTITY SOURCE ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/src/TheSingularityWorkshop.DataWarehouse/DataShelf.cs">SHELF LIFECYCLE SOURCE ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs">LIFECYCLE TESTS ↗</a></div>
 </section>
 
+<section class="typed-lab" aria-labelledby="typed-title">
+ <div class="lab-head"><div><div class="eyebrow">05 / INTERACTIVE TYPE INSPECTOR</div><h2 id="typed-title">One shelf engine. Different record shapes.</h2><p class="muted">Switch between two illustrative unmanaged record layouts. The same DataShelf&lt;T&gt; addressing rule applies; record size changes the byte stride, not the slot-identity model.</p></div><div class="status">● TYPE-GENERIC MODEL</div></div>
+ <div class="lab-controls" aria-label="Illustrative record type selection"><button type="button" id="typed-small" aria-pressed="true">PositionRecord · 16 B</button><button type="button" id="typed-large" aria-pressed="false">AgentRecord · 32 B</button></div>
+ <div class="lab-grid" id="typed-slots" role="group" aria-label="Four typed record slots"></div>
+ <div class="lab-readout"><div class="lab-stat">RECORD TYPE<b id="typed-type">PositionRecord</b></div><div class="lab-stat">ELEMENT SIZE<b id="typed-size">16 bytes</b></div><div class="lab-stat">CAPACITY PAYLOAD<b id="typed-payload">64 bytes</b></div><div class="lab-stat">SLOT 3 OFFSET<b id="typed-address">48 bytes</b></div></div>
+ <p class="lab-log" id="typed-log" role="status" aria-live="polite">PositionRecord selected. Four slots occupy 64 payload bytes; slot 3 begins at byte offset 48.</p>
+ <p class="lab-note">These named layouts are illustrative visitor examples, not types shipped by the library. Real shelves are instantiated by consumers as DataShelf&lt;T&gt; for any unmanaged T. Payload totals exclude buddy-block rounding and side-band metadata.</p>
+ <div class="links"><a href="https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/src/TheSingularityWorkshop.DataWarehouse/DataShelf.cs">GENERIC SHELF IMPLEMENTATION ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/docs/Architecture-and-Domain.md">ADDRESSING &amp; METADATA CONTRACT ↗</a><a href="https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/blob/development/tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs">SHELF CONTRACT TESTS ↗</a></div>
+</section>
+
 <section class="growth-lab" aria-labelledby="growth-title">
  <div class="lab-head"><div><div class="eyebrow">05 / INTERACTIVE RELOCATION LAB</div><h2 id="growth-title">Grow the shelf. Keep the identity.</h2><p class="muted">Watch capacity growth replace the contiguous allocation while preserving payload, side-band state, and supported handles. Previously borrowed refs and raw addresses do not survive relocation.</p></div><div class="status">● DETERMINISTIC MODEL</div></div>
  <div class="lab-controls" aria-label="Shelf growth actions"><button type="button" id="growth-capture">Capture ref / address</button><button type="button" id="growth-expand">Grow shelf to 8 slots</button><button type="button" id="growth-check">Validate preserved handle</button><button type="button" id="growth-reset">Reset model</button></div>
@@ -104,6 +114,32 @@ function identityFreeCurrent(){if(!identityIsAlive(identityCurrent)){identityRen
 function identityProbeStale(){const accepted=identityIsAlive(identityLastFreed);identityRender(accepted?"UNEXPECTED: stale handle was accepted.":"REJECTED as expected: "+identityFormat(identityLastFreed)+" no longer identifies a live slot.");}
 function identityProbeOtherShelf(){const handle=identityCurrent||identityLastFreed;if(!handle)return;const foreign={...handle,shelfId:42};identityRender(identityIsAlive(foreign)?"UNEXPECTED: foreign shelf handle was accepted.":"REJECTED as expected: "+identityFormat(foreign)+" belongs to shelf 42, not shelf 41.");}
 document.getElementById("identity-allocate").addEventListener("click",identityAllocate);document.getElementById("identity-free").addEventListener("click",identityFreeCurrent);document.getElementById("identity-stale").addEventListener("click",identityProbeStale);document.getElementById("identity-cross-shelf").addEventListener("click",identityProbeOtherShelf);document.getElementById("identity-reset").addEventListener("click",identityReset);identityReset();
+
+const typedDefinitions={
+ position:{name:"PositionRecord",size:16,fields:["X · float","Y · float","Z · float","Flags · uint"]},
+ agent:{name:"AgentRecord",size:32,fields:["Position · 3 × float","Velocity · 3 × float","Team · uint","State · uint"]}
+};
+let typedSelection="position";
+function typedRender(){
+ const item=typedDefinitions[typedSelection],capacity=4,host=document.getElementById("typed-slots");
+ host.replaceChildren();
+ for(let slot=0;slot<capacity;slot++){
+  const cell=document.createElement("div");cell.className="lab-cell live";
+  const title=document.createElement("b");title.textContent="SLOT "+String(slot).padStart(2,"0");
+  const detail=document.createElement("span");detail.textContent="offset "+(slot*item.size)+" B · "+item.size+" B stride";
+  cell.append(title,detail);host.append(cell);
+ }
+ document.getElementById("typed-type").textContent=item.name;
+ document.getElementById("typed-size").textContent=item.size+" bytes";
+ document.getElementById("typed-payload").textContent=(capacity*item.size)+" bytes";
+ document.getElementById("typed-address").textContent=(3*item.size)+" bytes";
+ document.getElementById("typed-small").setAttribute("aria-pressed",String(typedSelection==="position"));
+ document.getElementById("typed-large").setAttribute("aria-pressed",String(typedSelection==="agent"));
+ document.getElementById("typed-log").textContent=item.name+" selected. Four slots × "+item.size+" bytes = "+(capacity*item.size)+" payload bytes. Slot 3 begins at byte offset "+(3*item.size)+". Fields shown: "+item.fields.join(", ")+".";
+}
+document.getElementById("typed-small").addEventListener("click",()=>{typedSelection="position";typedRender()});
+document.getElementById("typed-large").addEventListener("click",()=>{typedSelection="agent";typedRender()});
+typedRender();
 
 const growthCapacityMax=8;
 let growthCapacity=4,growthAllocation=1,growthRefAllocation=null,growthGeneration=1,growthAlive=[true,false,true,false,false,false,false,false],growthDirty=[true,false,false,false,false,false,false,false];
