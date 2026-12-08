@@ -55,7 +55,7 @@ The slot calculation is constant-time in the algorithmic sense. Handle validatio
 
 ## 02 Why
 
-General-purpose object graphs and hash lookups are convenient, but may introduce indirection and per-object overhead in hot paths. DataWarehouse explores a more explicit trade-off: fixed-size records, predictable slot addressing, and lifecycle metadata kept outside the record payload.
+General-purpose object graphs and hash lookups are convenient, but may introduce indirection and per-object overhead in hot paths. DataWarehouse explores a more explicit trade-off: fixed-size records, predictable slot addressing, and lifecycle metadata kept outside the record payload. Its design bias is **time over space**: spend bounded backing-region and side-band metadata capacity to make access paths and lifecycle operations explicit and predictable. The cost is documented and measured rather than hidden.
 
 The goal is not to declare every workload faster. The goal is to make the storage model measurable and to establish where it helps.
 
