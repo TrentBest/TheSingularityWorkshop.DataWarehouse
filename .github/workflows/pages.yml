@@ -116,7 +116,7 @@ jobs:
               "allocator-grid", "identity-slots", "growth-slots", "owner-slots",
               "growth-capture", "growth-expand", "growth-check", "growth-reset",
               "owner-dispose-a", "owner-close-lake", "owner-dispose-b",
-              "owner-dispose-all", "owner-reset"
+              "owner-dispose-all", "owner-reset",\n  "typed-small", "typed-large", "typed-slots", "typed-type", "typed-size", "typed-payload", "typed-address", "typed-log"
           }
           for required_id in sorted(required_ids - audit.ids):
               audit.errors.append(f"missing required Observatory control or lab: {required_id}")
