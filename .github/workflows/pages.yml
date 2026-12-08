@@ -116,7 +116,8 @@ jobs:
               "allocator-grid", "identity-slots", "growth-slots", "owner-slots",
               "growth-capture", "growth-expand", "growth-check", "growth-reset",
               "owner-dispose-a", "owner-close-lake", "owner-dispose-b",
-              "owner-dispose-all", "owner-reset",\n  "typed-small", "typed-large", "typed-slots", "typed-type", "typed-size", "typed-payload", "typed-address", "typed-log"
+              "owner-dispose-all", "owner-reset",
+              "typed-small", "typed-large", "typed-slots", "typed-type", "typed-size", "typed-payload", "typed-address", "typed-log"
           }
           for required_id in sorted(required_ids - audit.ids):
               audit.errors.append(f"missing required Observatory control or lab: {required_id}")
@@ -142,7 +143,7 @@ jobs:
               "runAttempt": int(os.environ["RUN_ATTEMPT"]),
               "runUrl": f'{os.environ["SERVER_URL"]}/{os.environ["REPOSITORY"]}/actions/runs/{os.environ["RUN_ID"]}',
               "experience": "Memory Observatory",
-              "verification": "static HTML structure, four interactive lab/control presence, inline JavaScript syntax, Jazz Hands signature, and local-link audit"
+              "verification": "static HTML structure, five interactive lab/control presence, inline JavaScript syntax, Jazz Hands signature, and local-link audit"
           }
           (root / "build.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
           (root / ".nojekyll").touch()
