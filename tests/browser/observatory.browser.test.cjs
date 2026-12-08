@@ -87,7 +87,8 @@ test("typed stride, shelf relocation, and deferred ownership release remain cohe
   await page.locator("#growth-capture").click();
   assert.match(await page.locator("#growth-ref").textContent(), /valid/);
   await page.locator("#growth-expand").click();
-  assert.match(await page.locator("#growth-ref").textContent(), /INVALIDATED/);
+  assert.equal(await page.locator("#growth-ref").textContent(), "not captured");
+  assert.match(await page.locator("#growth-log").textContent(), /Previous refs and raw addresses are invalid/);
   await page.locator("#growth-check").click();
   assert.match(await page.locator("#growth-log").textContent(), /still resolves after growth/);
 
@@ -102,9 +103,10 @@ test("typed stride, shelf relocation, and deferred ownership release remain cohe
 
 test("keyboard focus remains visible and narrow viewports retain usable lab controls", async () => {
   const { page, pageErrors } = await openObservatory({ viewport: { width: 390, height: 844 } });
-  const button = page.locator("#typed-large");
-  await button.focus();
-  const outline = await button.evaluate(node => getComputedStyle(node).outlineStyle);
+  await page.keyboard.press("Tab");
+  const focused = page.locator(":focus");
+  assert.equal(await focused.getAttribute("id"), "replay-arrival");
+  const outline = await focused.evaluate(node => getComputedStyle(node).outlineStyle);
   assert.notEqual(outline, "none");
   assert.equal(await page.locator("#typed-large").isVisible(), true);
   assert.equal(await page.locator("#owner-reset").isVisible(), true);
