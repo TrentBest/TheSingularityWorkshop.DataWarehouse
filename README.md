@@ -22,7 +22,7 @@ This repository follows the two-branch Sith policy:
 
 Keep routine changes on `development`. Promotion to `master`, package publication, releases, and deployments are separate governed actions and are never implied by a passing build.
 
-**[Enter the Memory Observatory](https://trentbest.github.io/TheSingularityWorkshop.DataWarehouse/)** — walk through the lake, typed shelves, handles, and side-band trackers in an interactive architecture experience.
+**[Enter the Memory Observatory](https://trentbest.github.io/TheSingularityWorkshop.DataWarehouse/)** — explore the lake, typed shelves, handles, side-band trackers, buddy allocation, shelf relocation, and ownership shutdown in an interactive Memory Observatory.
 
 The visualization is conceptual rather than live telemetry or a byte-accurate memory map; the source, tests, and architecture documentation remain authoritative.
 **A platform-neutral, page-aligned unmanaged data store designed for direct, predictable access.**
