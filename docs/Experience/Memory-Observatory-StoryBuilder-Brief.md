@@ -110,16 +110,18 @@ Use a **storage-operations console** as the justified alternative to FPS/RPG nav
 
 ### Current implementation status
 
-The Pages source now implements the five-beat, silent browser arrival sequence with timed progression, manual Continue, Skip, Replay, Escape-to-skip, arrow-key beat navigation, and a reduced-motion mode that disables timed progression. The visitor can dismiss the arrival immediately and use direct station navigation for the five currently implemented architecture layers, alongside the lifecycle stepper. The opening is a deterministic teaching simulation, not live allocator or process telemetry.
+The Pages source implements the five-beat, silent browser arrival sequence with timed progression, manual Continue, Skip, Replay, Escape-to-skip, arrow-key beat navigation, and a reduced-motion mode that disables timed progression. The visitor can dismiss the arrival immediately and use direct station navigation for the five architecture layers, alongside the lifecycle stepper.
 
-This is the first cinematic milestone—not the complete scene grammar described above. The region split/coalesce visualization, two-type shelf inspection, interactive stale-handle rejection, growth/relocation sequence, and ownership/shutdown sequence remain future work until they are implemented and tied to source/test evidence. The Pages workflow validates static structure and local links; it does not certify the cinematic's browser interaction or accessibility.
+The Observatory now also includes an interactive 16-page buddy-allocation lab. Visitors can request 1-, 2-, or 4-page blocks, observe larger free blocks split, release the latest allocation, and watch adjacent free buddies coalesce. The page reports allocated pages and the remaining free-block sizes. This is a deterministic browser teaching model—not a live allocator, process-memory inspector, or byte-for-byte mirror of a particular runtime region. Its state transitions mirror the buddy split/merge rules in `DataLakeRegion`; the C# implementation and contract tests remain authoritative.
+
+This is the second experience milestone—not the complete scene grammar described above. Two-type shelf inspection, interactive stale-handle rejection, growth/relocation sequence, and ownership/shutdown sequence remain future work until implemented and tied to source/test evidence. The Pages workflow validates static structure and local links; it does not certify browser interaction, keyboard behavior, or accessibility.
 
 ## 06 — Proof and acceptance
 
 The Observatory is ready for a public deployment candidate when:
 
 1. Every scene maps to a current source contract and test or is clearly marked conceptual.
-2. The region allocator visibly demonstrates split, allocate, free, and coalesce without implying unimplemented behavior.
+2. The interactive 16-page region model demonstrates split, allocate, free, and coalesce without implying live telemetry or claiming to reproduce a runtime region's exact geometry.
 3. The handle journey demonstrates generation-checked identity and stale-handle rejection.
 4. Growth communicates both handle preservation and ref/raw-address invalidation.
 5. Disposal communicates shelf-before-lake ownership order and deferred region release.
