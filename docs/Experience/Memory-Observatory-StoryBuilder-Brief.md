@@ -112,9 +112,9 @@ Use a **storage-operations console** as the justified alternative to FPS/RPG nav
 
 The Pages source implements the five-beat, silent browser arrival sequence with timed progression, manual Continue, Skip, Replay, Escape-to-skip, arrow-key beat navigation, and a reduced-motion mode that disables timed progression. The visitor can dismiss the arrival immediately and use direct station navigation for the five architecture layers, alongside the lifecycle stepper.
 
-The Observatory now includes two interactive deterministic teaching models. The 16-page buddy-allocation lab lets visitors request 1-, 2-, or 4-page blocks, observe splits, release the latest allocation, and watch free buddies coalesce. The four-slot handle identity lab issues `(shelf, slot, generation)` tokens, frees and reuses a slot, advances its generation, and demonstrates rejection of both stale-generation and cross-shelf handles. Both are browser-side simulations—not live allocator telemetry, process-memory inspectors, or byte-for-byte mirrors of runtime state. Their transitions are grounded in `DataLakeRegion`, `DataShelf<T>`, and `DataHandle`; C# implementation and contract tests remain authoritative.
+The Observatory now includes four interactive deterministic teaching models. The 16-page buddy-allocation lab lets visitors request 1-, 2-, or 4-page blocks, observe splits, release the latest allocation, and watch free buddies coalesce. The four-slot handle identity lab issues `(shelf, slot, generation)` tokens, frees and reuses a slot, advances its generation, and demonstrates rejection of stale-generation and cross-shelf handles. The shelf-relocation lab captures a borrowed ref/address token, grows capacity, and demonstrates that payload, side-band state, and handle identity survive while the old ref/address becomes invalid. The ownership lab demonstrates individual shelf unregistration, direct lake closure with outstanding allocations, deferred region release, and aggregate shelf-before-lake shutdown. All four are browser-side deterministic simulations—not live allocator telemetry, process-memory inspectors, or byte-for-byte mirrors of runtime state. Their transitions are grounded in `DataLakeRegion`, `DataShelf<T>`, `DataHandle`, and `DataWarehouse`; C# implementation and contract tests remain authoritative.
 
-This is the third experience milestone—not the complete scene grammar described above. Two-type shelf inspection, growth/relocation sequence, and ownership/shutdown sequence remain future work until implemented and tied to source/test evidence. The Pages workflow validates static structure and local links; it does not certify browser interaction, keyboard behavior, or accessibility.
+This is the fifth experience milestone, with allocation, handle identity, relocation, and ownership/shutdown now represented by interactive teaching models. Two-type shelf inspection remains future work. The Pages workflow validates static structure and local links; it does not certify browser interaction, keyboard behavior, or accessibility. The new labs are source-grounded demonstrations, not substitutes for C# contract tests.
 
 ## 06 — Proof and acceptance
 
@@ -123,12 +123,10 @@ The Observatory is ready for a public deployment candidate when:
 1. Every scene maps to a current source contract and test or is clearly marked conceptual.
 2. The interactive 16-page region model demonstrates split, allocate, free, and coalesce without implying live telemetry or claiming to reproduce a runtime region's exact geometry.
 3. The handle journey demonstrates generation-checked identity and stale-handle rejection.
-4. Growth communicates both handle preservation and ref/raw-address invalidation.
-5. Disposal communicates shelf-before-lake ownership order and deferred region release.
-6. No performance statement appears without a named workload, environment, configuration, and source revision.
-7. Keyboard navigation, reduced motion, text equivalents, responsive layout, and skip/replay are verified.
-8. The Pages workflow validates the built artifact and emits source-SHA-bound build evidence.
-9. Deployment remains behind an explicit owner-authorized action; CI success never deploys by itself.
+7. No performance statement appears without a named workload, environment, configuration, and source revision.
+8. Keyboard navigation, reduced motion, text equivalents, responsive layout, and skip/replay are verified.
+9. The Pages workflow validates the built artifact and emits source-SHA-bound build evidence.
+10. Deployment remains behind an explicit owner-authorized action; CI success never deploys by itself.
 
 ## StoryBuilder handoff
 
