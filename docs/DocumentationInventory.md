@@ -36,6 +36,7 @@ This inventory follows the Workshop documentation standard: edify, not mystify; 
 | Use cases | Planned | Fixed-size records, dirty-slot processing, slot reuse |
 | Complexity and allocation analysis | Partial | DataShelf operations and structural metadata costs documented; empirical costs remain in benchmark repository |
 | Verification plan and invariants | Implemented (coverage audit) | Slot and allocator invariants, current test evidence, explicit missing test matrix, completion gate |
+| Chromium browser acceptance suite | Implemented | Five Playwright smoke tests exercise arrival, keyboard focus, five interactive labs, allocation/handle semantics, typed layout, relocation, ownership release, and narrow viewport controls; not a full WCAG audit or cross-browser matrix |
 | Test traceability | Partial | Invariant-to-test matrix exists; dedicated tests are still needed for listed gaps |
 | Benchmark evidence | Implemented separately | Named workloads and CI artifacts live in the benchmark repository |
 | Deployment diagram | Not applicable | Current library is an in-process .NET component |
