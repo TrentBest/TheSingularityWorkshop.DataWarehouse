@@ -120,36 +120,42 @@ The Memory Observatory also has a pinned Chromium acceptance suite covering its 
 
 The [DataWarehouse benchmark laboratory](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse) measures named access and lifecycle workloads. Its [current-source evidence review](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/blob/development/docs/DATAWAREHOUSE_FINDINGS_2026-12-07_RUN_47722467513.md) disqualifies several overhead-dominated microbenchmark rows; do not treat a green benchmark workflow as proof that every timing is valid.
 
-## 05 Architecture and contracts
+## 05 Choose your next step
 
-- [Memory Observatory StoryBuilder brief](docs/Experience/Memory-Observatory-StoryBuilder-Brief.md) — visitor journey, scene contracts, evidence routes, accessibility, and deployment acceptance
-- [Theory learning path](docs/theory/README.md) — modular, source-grounded chapters explaining the storage model
-- [Architecture and complete domain model](docs/Architecture-and-Domain.md)
+Choose the path that matches the question you are trying to answer. The links below are the authoritative deeper explanations, exact contracts, runnable evidence, and applied experience briefs.
+
+### Architecture and exact contracts
+
+- [Architecture and complete domain model](docs/Architecture-and-Domain.md) — storage responsibilities, ownership topology, lifecycle, concurrency, and non-goals
 - [DataWarehouse aggregate ownership and factory contract](docs/api/DataWarehouse.md)
 - [DataLake allocation and ownership contract](docs/api/DataLake.md)
-- [Host/device resource-region lifetime design](docs/design/Host-Device-Resource-Region-Lifetime.md) — future provider/lease contract; GPU interop is not implemented
-- [DataLake region-allocation lifecycle](docs/UML/DataLake-Region-Allocation.md)
+- [DataShelf API and operational contract](docs/api/DataShelf.md)
 - [DataHandle identity and validity contract](docs/api/DataHandle.md)
 - [Fixed-record design and memory patterns](docs/Record-Design-and-Memory-Patterns.md)
-- [DataShelf API and operational contract](docs/api/DataShelf.md)
-- [Verification plan and invariants](docs/Verification-and-Invariants.md)
+- [Host/device resource-region lifetime design](docs/design/Host-Device-Resource-Region-Lifetime.md) — future provider/lease contract; GPU interop is not implemented
+
+### Learn the theory
+
+- [Theory learning path](docs/theory/README.md) — modular chapters from page geometry through measurement and concurrency
+- [DataLake region-allocation lifecycle](docs/UML/DataLake-Region-Allocation.md)
 - [DataShelf lifecycle sequence](docs/UML/DataShelf-Lifecycle.md)
 - [Documentation inventory and diagram status](docs/DocumentationInventory.md)
 
-## 06 Experiences and applied scenarios
+### Explore the experience
 
-- [Warehouse Studio — Interactive Operations Experience](docs/Experience/Warehouse-Studio-Interactive-Operations-Experience.md) — planned playable logistics puzzle and package-proof roadmap; not an implemented game or adapter.
+- [Memory Observatory StoryBuilder brief](docs/Experience/Memory-Observatory-StoryBuilder-Brief.md) — visitor journey, scene contracts, evidence routes, accessibility, and deployment acceptance
+- [Warehouse Studio — Interactive Operations Experience](docs/Experience/Warehouse-Studio-Interactive-Operations-Experience.md) — planned logistics puzzle and package-proof roadmap; not an implemented game or adapter
+- [SURPS sourcebooks](docs/SURPS/README.md) — domain scenarios and educational reference material
 
-## 07 Theory and implementation
+### Verify, reproduce, and contribute
 
-- [SURPS sourcebooks — warehouses and data centers across time and space](docs/SURPS/README.md)
-- [Visual assets](docs/assets/)
-- [Source code](src/TheSingularityWorkshop.DataWarehouse/)
+- [Verification plan and invariants](docs/Verification-and-Invariants.md)
+- [Browser acceptance source](tests/browser/observatory.browser.test.cjs) and [Browser Tests workflow](.github/workflows/browser-tests.yml)
 - [Unit tests](tests/TheSingularityWorkshop.DataWarehouse.Tests/)
-- [Benchmark laboratory](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse)
+- [Benchmark laboratory](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse) — named workloads and evidence; review workload validity before interpreting results
+- [Source code](src/TheSingularityWorkshop.DataWarehouse/)
+- [Visual assets](docs/assets/)
 
-## Design boundary and verification
-
-This repository owns low-level memory layout, slot lifecycle, and direct access. It does not require Unity, FSM_COS, MicroBundleDomain, Ontology, or a UI framework. The project declares its NuGet package identity, license, repository provenance, and package README; CI creates a package artifact for validation only. Package publication remains a separate owner-authorized action. Complexity statements describe algorithmic structure, not guaranteed wall-clock speed; benchmark claims must name their workload and environment.
-
+DataWarehouse owns low-level memory layout, slot lifecycle, and direct access. It does not require Unity, FSM_COS, MicroBundleDomain, Ontology, or a UI framework. The project declares its NuGet package identity, license, repository provenance, and package README; CI creates a package artifact for validation only. Package publication remains a separate owner-authorized action. Complexity statements describe algorithmic structure, not guaranteed wall-clock speed; benchmark claims must name their workload and environment.
+ 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
