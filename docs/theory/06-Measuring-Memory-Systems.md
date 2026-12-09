@@ -43,13 +43,13 @@ An empty-path or no-op branch can be useful as a specifically named experiment. 
 
 ## 04 Current evidence and its limits
 
-The current-source evidence review in the benchmark repository records a run whose build and execution succeeded but whose tiny-operation measurements were dominated by harness overhead. Several access, tracking, lifecycle, and empty-enumeration rows are explicitly disqualified as per-operation latency claims.
+The historical evidence review in the benchmark repository records a run against DataWarehouse source `53d18f3` whose build and execution succeeded but whose tiny-operation measurements were dominated by harness overhead. That report is not a current-source baseline; several access, tracking, lifecycle, and empty-enumeration rows are explicitly disqualified as per-operation latency claims.
 
 Longer dirty-enumeration and shared-lake/growth observations are retained as exploratory single-run measurements only. They are not stable regression thresholds and should not be generalized beyond their named workloads and environment.
 
 The same review evaluates a benchmark-only hierarchical dirty-word summary prototype. The evidence is not sufficient to justify adding that structure to production: enumeration improvements are distribution-dependent, while the prototype's mutation-cost microbenchmark is itself overhead-dominated. Keep the production bitmap implementation unchanged until both mutation and enumeration are measured validly.
 
-See the [current-source benchmark evidence review](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/blob/development/docs/DATAWAREHOUSE_FINDINGS_2026-12-07_RUN_47722467513.md) and the [tracked benchmark methodology issue](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/issues/3).
+A corrected batched suite is being rerun against DataWarehouse source `e0b3ada` in [benchmark run #48249888890](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/actions/runs/48249888890); its raw samples still require review before any performance conclusion. See the [historical measurement-quality review](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/blob/development/docs/DATAWAREHOUSE_FINDINGS_2026-12-07_RUN_47722467513.md) and the [tracked benchmark methodology issue](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/issues/3).
 
 ## 05 Required evidence identity
 
