@@ -62,18 +62,13 @@ jobs:
           cat > artifacts/package-smoke/Program.cs <<'EOF'
           using TheSingularityWorkshop.DataWarehouse;
 
-          public struct ConsumerRecord
-          {
-              public int Value;
-          }
-
           using var warehouse = new DataWarehouse();
-          using var shelf = warehouse.CreateShelf<ConsumerRecord>(capacity: 4);
+          using var shelf = warehouse.CreateShelf<int>(capacity: 4);
           if (!shelf.TryAllocate(out var handle))
               throw new InvalidOperationException("Package consumer could not allocate a record.");
 
-          shelf.GetRef(handle).Value = 42;
-          if (shelf.Read(handle).Value != 42)
+          shelf.GetRef(handle) = 42;
+          if (shelf.Read(handle) != 42)
               throw new InvalidOperationException("Package consumer readback failed.");
           if (!shelf.MarkClean(handle))
               throw new InvalidOperationException("Package consumer could not acknowledge dirty state.");
