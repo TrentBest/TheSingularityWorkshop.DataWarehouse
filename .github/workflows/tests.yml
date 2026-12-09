@@ -40,6 +40,52 @@ jobs:
         if: matrix.os == 'ubuntu-latest'
         run: dotnet pack src/TheSingularityWorkshop.DataWarehouse/TheSingularityWorkshop.DataWarehouse.csproj -c Release --no-restore -o artifacts/packages
 
+      - name: Smoke-test the packed package as an external consumer
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/package-smoke
+          cat > artifacts/package-smoke/PackageSmoke.csproj <<'EOF'
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net10.0</TargetFramework>
+              <ImplicitUsings>enable</ImplicitUsings>
+              <Nullable>enable</Nullable>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="TheSingularityWorkshop.DataWarehouse" Version="1.0.0" />
+            </ItemGroup>
+          </Project>
+          EOF
+          cat > artifacts/package-smoke/Program.cs <<'EOF'
+          using TheSingularityWorkshop.DataWarehouse;
+
+          public struct ConsumerRecord
+          {
+              public int Value;
+          }
+
+          using var warehouse = new DataWarehouse();
+          using var shelf = warehouse.CreateShelf<ConsumerRecord>(capacity: 4);
+          if (!shelf.TryAllocate(out var handle))
+              throw new InvalidOperationException("Package consumer could not allocate a record.");
+
+          shelf.GetRef(handle).Value = 42;
+          if (shelf.Read(handle).Value != 42)
+              throw new InvalidOperationException("Package consumer readback failed.");
+          if (!shelf.MarkClean(handle))
+              throw new InvalidOperationException("Package consumer could not acknowledge dirty state.");
+          if (!shelf.TryFree(handle))
+              throw new InvalidOperationException("Package consumer could not free its record.");
+
+          Console.WriteLine("PASS: packed DataWarehouse package restored, compiled, and executed.");
+          EOF
+          dotnet restore artifacts/package-smoke/PackageSmoke.csproj --source artifacts/packages
+          dotnet build artifacts/package-smoke/PackageSmoke.csproj -c Release --no-restore
+          dotnet run --project artifacts/package-smoke/PackageSmoke.csproj -c Release --no-build
+
       - name: Upload package validation artifact
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v4
