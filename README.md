@@ -118,7 +118,7 @@ dotnet test tests/TheSingularityWorkshop.DataWarehouse.Tests/TheSingularityWorks
 
 The Memory Observatory also has a pinned Chromium acceptance suite covering its five browser labs, arrival and keyboard behavior, typed-slot calculations, relocation, and ownership shutdown. See [browser test source](tests/browser/observatory.browser.test.cjs) and the [Browser Tests workflow](.github/workflows/browser-tests.yml).
 
-The [DataWarehouse benchmark laboratory](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse) measures named access and lifecycle workloads. Its [current-source evidence review](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/blob/development/docs/DATAWAREHOUSE_FINDINGS_2026-12-07_RUN_47722467513.md) disqualifies several overhead-dominated microbenchmark rows; do not treat a green benchmark workflow as proof that every timing is valid.
+The [DataWarehouse benchmark laboratory](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse) measures named access and lifecycle workloads. Its latest published [measurement-quality review](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse/blob/development/docs/DATAWAREHOUSE_FINDINGS_2026-12-07_RUN_47722467513.md) is historical evidence against DataWarehouse source `53d18f3`, not a current-source performance baseline; it disqualifies several overhead-dominated microbenchmark rows. A corrected batched run is being executed against this repository revision (`e0b3ada`). Do not treat a green benchmark workflow as proof that every timing is valid; inspect the raw samples and environment manifest before drawing conclusions.
 
 ## 05 Choose your next step
 
