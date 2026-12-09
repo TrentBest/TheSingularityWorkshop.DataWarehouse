@@ -1,6 +1,6 @@
 # 01 — Fixed Records, Shelves, and Side-Band State
 
-**Evidence status:** Source-checked and test-verified against DataWarehouse development commit [`8d6ca600f4854ec1fddc33a862d840c2846a9658`](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/8d6ca600f4854ec1fddc33a862d840c2846a9658). The chapter explains the current implementation; it does not claim that this design is universally faster than managed collections.
+**Evidence status:** Source-checked and test-verified against DataWarehouse development commit [`e0b3adaf9f73249ccf277b98d2f15315dad34dbf`](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/e0b3adaf9f73249ccf277b98d2f15315dad34dbf). The chapter explains the current implementation; it does not claim that this design is universally faster than managed collections.
 
 ## 01 — What: the problem of many small, regularly shaped records
 
