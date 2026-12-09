@@ -1,6 +1,6 @@
 # 02 — Pages, alignment, and shared regions
 
-> **Chapter status: source-checked; allocator contract tests pass on the preceding implementation revision.**
+> **Chapter status:** Source-checked and allocator contract tests verified at DataWarehouse development commit [`e0b3adaf9f73249ccf277b98d2f15315dad34dbf`](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/e0b3adaf9f73249ccf277b98d2f15315dad34dbf).
 >
 > This chapter explains the current implementation. It is not a benchmark report, an operating-system virtual-memory specification, or a claim that the allocator has fixed latency.
 
