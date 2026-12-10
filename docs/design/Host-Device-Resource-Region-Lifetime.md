@@ -131,7 +131,13 @@ Tests should use a deterministic fake provider and controllable completion signa
 
 This proposal does not turn DataWarehouse into a tensor library, GPU command scheduler, persistence engine, authorization system, database/query engine, or general object graph. NeuralNetworks owns tensor and model meaning; the backend owns device commands; FSM_Execution owns execution lifecycle; higher-level composition owns policy.
 
-## 10 Open decisions before public API design
+## 10 Consumer evidence checkpoint
+
+The current downstream NeuralNetworks repository confirms the architectural requirement to use DataWarehouse, but its active reference implementation is still CPU-only: graph values and evaluation buffers use IEEE 754 binary64, the accepted graph profile is rank-1 vectors, and no GPU target, device-resident state field, or concrete bulk-payload layout has been selected. Its [DataWarehouse integration decision](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Architecture/DATAWAREHOUSE_AND_BYTE_STATE_STORAGE.md) explicitly leaves GPU residency and the byte-state sentinel policy unresolved; its [tensor-shape decision](https://github.com/TrentBest/TheSingularityWorkshop.FSM_NeuralNetworks/blob/development/Documentation/Architecture/TENSOR_SHAPE_AND_BATCH_SEMANTICS.md) limits the current evaluator to rank-1 vectors.
+
+This is a valid architectural dependency, but not yet a concrete host/device resource workload. The next step is to agree on one real NeuralNetworks payload, its update/ownership pattern, target device/API, and completion semantics. Until those facts exist, keep the public DataWarehouse API CPU/native-memory-only and do not introduce speculative provider, lease, coherence, or GPU types. The existing `DataShelf<T>` contract and benchmark evidence remain the production scope.
+
+## 11 Open decisions before public API design
 
 - What is the first concrete consumer payload and its exact host/device update pattern?
 - Is one resource identity allowed to have multiple simultaneous device representations (e.g. per-adapter/per-device), or is the first contract intentionally one-provider/one-representation?
