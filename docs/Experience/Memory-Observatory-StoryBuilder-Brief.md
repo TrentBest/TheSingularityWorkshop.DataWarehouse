@@ -134,4 +134,6 @@ The Observatory is ready for a public deployment candidate when:
 
 StoryBuilder owns shared visitor continuity, reusable presentation patterns, and coordination across Workshop experiences. It does not own DataWarehouse's memory model or evidence. The DataWarehouse page should feel like another chamber in one connected Workshop—not a disconnected microsite and not a generic StoryBuilder template.
 
+The active cross-repository coordination record is [StoryBuilder issue #21](https://github.com/TrentBest/StoryBuilder/issues/21), where DataWarehouse's role, authoritative domain data, Memory Observatory navigation choice, exact-commit evidence, and integration boundaries are recorded. [StoryBuilder issue #23](https://github.com/TrentBest/StoryBuilder/issues/23) separately coordinates Warehouse Studio as a future logistics Experience; it is not evidence that the Observatory is backed by live DataWarehouse records.
+
 **Authoritative sources:** [DataWarehouse repository](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse), [Memory Observatory source](../../site/index.html), [StoryBuilder](https://github.com/TrentBest/StoryBuilder), [Pages validation workflow](../../.github/workflows/pages.yml).
