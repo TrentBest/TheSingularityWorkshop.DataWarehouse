@@ -842,6 +842,64 @@ public sealed class DataShelfTests
         Assert.True(shelf.MetadataBytes > initialMetadataBytes);
     }
 
+    [Fact]
+    public void SharedLake_HighContentionShelfLifecyclePreservesIsolationAndAccounting()
+    {
+        using var warehouse = new DataWarehouse(4096, 1024 * 1024);
+        const int shelfCount = 512;
+        var shelves = new DataShelf<Record>[shelfCount];
+        var handles = new DataHandle[shelfCount];
+
+        // Keep every allocation live until the complete address set can be checked.
+        // This exercises the shared allocator gate under contention without introducing
+        // unsupported concurrent mutation of any individual shelf.
+        Parallel.For(0, shelfCount, index =>
+        {
+            var shelf = warehouse.CreateShelf<Record>(1 + (index % 31));
+            shelves[index] = shelf;
+
+            Assert.True(shelf.TryAllocate(out var handle));
+            handles[index] = handle;
+            shelf.GetRef(handle).Id = index + 1;
+            shelf.GetRef(handle).State = index ^ 0x5A5A;
+        });
+
+        var ranges = shelves
+            .Select(shelf =>
+            {
+                var start = (nuint)shelf.BaseAddress;
+                return (Start: start, End: checked(start + (nuint)shelf.AllocatedBytes));
+            })
+            .OrderBy(range => range.Start)
+            .ToArray();
+
+        for (var index = 1; index < ranges.Length; index++)
+            Assert.True(ranges[index - 1].End <= ranges[index].Start,
+                "Concurrent live shelf allocations must never overlap.");
+
+        Assert.Equal(shelves.Sum(shelf => shelf.AllocatedBytes), warehouse.Lake.AllocatedBytes);
+        Assert.Equal(shelfCount, warehouse.ShelfCount);
+
+        Parallel.For(0, shelfCount, index =>
+        {
+            var shelf = shelves[index];
+            var handle = handles[index];
+            var record = shelf.Read(handle);
+
+            Assert.Equal(index + 1, record.Id);
+            Assert.Equal(index ^ 0x5A5A, record.State);
+            Assert.True(shelf.MarkClean(handle));
+            Assert.False(shelf.IsDirty(handle));
+        });
+
+        Parallel.For(0, shelfCount, index => shelves[index].Dispose());
+
+        Assert.Equal(0, warehouse.ShelfCount);
+        Assert.Equal(0, warehouse.Lake.AllocatedBytes);
+        Assert.Equal(warehouse.Lake.ReservedBytes, warehouse.Lake.FreeBytes);
+        Assert.True(warehouse.Lake.RegionCount > 0);
+    }
+
     private static long SetAndRead(DataShelf<Record> shelf, DataHandle handle, long value)
     {
         shelf.GetRef(handle).Id = value;
