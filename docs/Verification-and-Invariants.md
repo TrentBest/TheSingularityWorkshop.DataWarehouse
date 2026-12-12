@@ -149,3 +149,14 @@ The DataWarehouse domain is ready for a consumer/use-case discussion only when:
 This gate deliberately precedes downstream integration and consumer discovery.
 
 <p align="center"><img src="https://raw.githubusercontent.com/TrentBest/FSM_API/master/Documentation/Branding/TheSingularityWorkshop.png" alt="The Singularity Workshop" width="200" /></p>
+
+## 06 Warehouse ownership regression evidence — 2026-12-12
+
+The focused warehouse ownership tests and their API-documentation link were added in [commit 962d516](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/962d516b37c94867e7cec48b460e5df75085f087). All four repository workflows passed against that exact source/test candidate:
+
+- [DataWarehouse Tests #300](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49022557447): **106 passed, 0 failed, 0 skipped on Ubuntu and Windows** (.NET 10). Ubuntu package packing and external consumer smoke test passed; package not published.
+- [Browser acceptance #41](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49022557437): **5 passed, 0 failed**, headless Chromium.
+- [Sith Policy #309](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49022557486): passed; exactly two branches remain, `development` and `master`.
+- [Pages artifact #108](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49022557751): Memory Observatory assembled and validated; artifact uploaded; deploy job skipped.
+
+A subsequent verification-inventory-only documentation correction is [commit 717b1a6](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/717b1a6216f17d7934b7a7471345810779a991cb). It changes no source or tests; the four runs above are evidence for the immediately preceding source/test candidate, not a claim that the documentation-only follow-up itself was rerun.
