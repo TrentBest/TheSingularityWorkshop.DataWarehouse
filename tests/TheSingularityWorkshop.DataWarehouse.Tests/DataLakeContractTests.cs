@@ -12,6 +12,36 @@ public sealed class DataLakeContractTests
     }
 
     [Fact]
+    public void NativeRegionAllocationFailure_LeavesLakeUnchangedAndDoesNotFreeUnownedMemory()
+    {
+        var nativeMemory = new FailingNativeMemory();
+        using var lake = new DataLake(4096, 16384, nativeMemory);
+
+        Assert.Throws<OutOfMemoryException>(() =>
+            lake.AllocateAligned((nuint)4096, (nuint)4096));
+
+        Assert.Equal(1, nativeMemory.AllocationAttempts);
+        Assert.Equal(0, nativeMemory.FreeAttempts);
+        Assert.Equal(0, lake.RegionCount);
+        Assert.Equal(0, lake.ReservedBytes);
+        Assert.Equal(0, lake.AllocatedBytes);
+    }
+
+    private sealed class FailingNativeMemory : IDataLakeNativeMemory
+    {
+        public int AllocationAttempts { get; private set; }
+        public int FreeAttempts { get; private set; }
+
+        public nint AllocateAligned(nuint byteCount, nuint alignment)
+        {
+            AllocationAttempts++;
+            return 0;
+        }
+
+        public void FreeAligned(nint address) => FreeAttempts++;
+    }
+
+    [Fact]
     public void SharedRegion_AccountsForMultipleShelvesAndReleasesAfterFinalLakeDisposal()
     {
         var warehouse = new DataWarehouse();
