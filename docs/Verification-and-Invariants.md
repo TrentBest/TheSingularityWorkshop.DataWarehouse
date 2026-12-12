@@ -26,7 +26,7 @@ This document maps the storage domain to properties that can be tested or otherw
 | DW-014 | Generation never wraps and exhausted slots retire | Reflection-assisted test | Documented exceptional boundary |
 | DW-015 | Dirty-slot copy emits only dirty indexes | Empty/undersized destination tests and 63/64/65/127/128/129 capacity boundaries | Concurrent mutation remains outside contract |
 | DW-016 | Shelf disposal releases allocation exactly once | Exact-once release and operations-after-dispose tests | Raw ref/address use after disposal cannot be made safe by this API |
-| DW-017 | Warehouse disposal releases every registered shelf | Aggregate, repeated, and individual-shelf accounting tests | Deterministic race/fault injection remains absent |
+| DW-017 | Warehouse disposal releases every registered shelf | Aggregate, repeated, and individual-shelf accounting tests | Deterministic owner-registration allocation failure remains uninjectable |
 | DW-018 | Lake rejects allocations after disposal | Lifecycle test | Accounting under mixed allocation/free |
 | DW-019 | Existing shelves can release memory after lake close | Lifecycle test | Already represented by current test |
 | DW-020 | No shared-shelf concurrency guarantee is claimed | API contract | Documentation and examples must remain explicit |
@@ -34,7 +34,7 @@ This document maps the storage domain to properties that can be tested or otherw
 | DW-022 | Buddy blocks split to satisfy requests and coalesce on free | Buddy coalescing and randomized allocation tests | Broader randomized allocate/free interleaving |
 | DW-023 | Freed blocks are cleared before a new shelf receives them | Same-shelf and cross-shelf zeroed reuse tests | Full-block byte scan is not exposed by the public API |
 | DW-024 | Shelf growth preserves live payload, handles, generations, and bitmaps | EnsureCapacity growth and 65-to-129 bitmap-boundary tests | Growth across several repeated reallocations |
-| DW-025 | Shelf growth returns the old block only after replacement is committed | EnsureCapacity implementation and growth test | Fault injection during copy/commit is not available |
+| DW-025 | Shelf growth returns the old block only after replacement is committed | EnsureCapacity implementation, successful growth test, and injected replacement-allocation failure preserving the original shelf | Failure after pointer/metadata commit is not independently injectable |
 | DW-026 | Disposed lake defers region release until all shelves return allocations | Deferred-disposal test with multiple live shelves | Multiple regions with mixed outstanding allocations |
 | DW-027 | Regions larger than the default are allocated as power-of-two backing blocks | Oversized shelf region test | Very large page-index limits |
 | DW-028 | Live shelf page runs never overlap | Deterministic randomized range-overlap test | More randomized seeds and mixed frees |
@@ -43,7 +43,8 @@ This document maps the storage domain to properties that can be tested or otherw
 | DW-031 | Dirty slot indexes can be resolved to current live handles | TryGetHandle test | Concurrent changes remain externally synchronized |
 | DW-032 | Individually disposed shelves unregister from warehouse ownership | ShelfCount lifecycle test | None identified for single-threaded lifecycle |
 | DW-033 | Independent shelves can be created and disposed concurrently | Parallel lifecycle, 512-shelf high-contention isolation/accounting test, and aggregate-disposal race | Long-duration soak and architecture-diverse runners |
-| DW-034 | Warehouse disposal racing shelf creation returns every page allocation | Warehouse dispose/create race test | Repeated stress runs and fault injection |
+| DW-034 | Warehouse disposal racing shelf creation returns every page allocation | Warehouse dispose/create race test | Repeated stress runs and owner-registration failure injection |
+| DW-035 | Failed native region reservation leaves lake membership and accounting unchanged and frees no unowned pointer | Deterministic failing native-memory provider test | Managed metadata allocation failure remains uninjectable |
 
 ## 02 Required state relationships
 
@@ -90,6 +91,8 @@ The current test suite exercises:
 - Generation exhaustion and slot retirement.
 - Shared-region allocation, buddy coalescing, randomized non-overlapping allocations, freed-region reuse, cross-shelf stale-byte clearing, oversized backing regions, and deferred region disposal after lake closure.
 - Shelf capacity growth preserving existing handles, payloads, and side-band state across a bitmap-word boundary.
+- Deterministic native region reservation failure leaving region count, reserved/allocated bytes, and ownership unchanged.
+- Failed replacement allocation during `EnsureCapacity` preserving the original address, capacity, live payload, handle validity, and lake accounting; the original native region is freed exactly once at final disposal.
 - Larger shelf alignment overrides and growth rejection after lake closure.
 - Random allocate/free interleaving across multiple regions with live allocation overlap checks.
 - Concurrent creation/disposal of independent shelves, a 512-shelf simultaneous-live allocation/read/clean/dispose stress test with address non-overlap and accounting assertions, and aggregate disposal racing new shelf creation.
@@ -100,8 +103,8 @@ Test sources: `tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.c
 
 1. Broader page-size and record-size combinations, including architecture-sensitive alignment cases beyond the current Linux/Windows x64 matrix.
 2. Pure, allocation-free boundary tests for checked capacity × record-size arithmetic and buddy-order calculations. `DataLakeSizing.CalculatePayloadBytes` now isolates checked native-size multiplication and is exercised at ordinary, zero, and overflow boundaries without allocating memory. Broader architecture-specific page-size and alignment matrices remain part of item 1.
-3. Failure-path tests for managed metadata allocation and native region allocation. These need a deterministic allocator/failure-injection seam rather than relying on actual process-wide out-of-memory conditions.
-4. A deterministic failure-injection test for warehouse ownership registration. The code returns the shelf allocation if registration fails, but the managed collection failure is not currently injectable.
+3. Native region allocation failure now has a narrow internal memory-provider seam and deterministic rollback coverage, including `EnsureCapacity` replacement failure. Managed metadata allocation failure remains uninjectable without a broader allocator abstraction; do not add that abstraction solely for test coverage.
+4. A deterministic failure-injection test for warehouse ownership registration remains open. The code returns the shelf allocation if registration fails, but the managed collection/node-allocation failure is not currently injectable.
 5. Long-duration independent-shelf soak tests and architecture-diverse runners remain open. A deterministic 512-shelf high-contention regression now holds all allocations live together, verifies native-range non-overlap and per-shelf payload isolation, exercises clean transitions, then disposes shelves in parallel and checks aggregate accounting.
 
 The public `BaseAddress` diagnostic pointer and `DataWarehouse.Lake` property are deliberately retained. Their unsafe/lifecycle semantics are documented: the address is not a safe record API, and directly disposing the lake closes new allocations while deferring region release until shelves return their pages.
@@ -110,14 +113,14 @@ Concurrent mutation of one shelf remains unsupported and requires external synch
 
 ## 05 Latest CI evidence
 
-The latest fully verified development revision recorded here is `964a9de14e67570e1f45ee94b3c727c237a355e6`. All four repository workflows completed successfully against that exact commit:
+The latest fully verified implementation revision is `e285131efe95aa15775c888f966527202e1da6db`. All four repository workflows completed successfully against that exact commit:
 
-- [DataWarehouse Tests run 48486451764](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48486451764): **102 passed, 0 failed, 0 skipped on Ubuntu and Windows** (.NET 10). Both builds and test jobs succeeded. The Ubuntu job also completed package packing, restored/compiled/executed an external consumer against the locally packed `1.0.0` validation package, and uploaded the package artifact. The package was **not published**.
-- [Browser acceptance run 48486451720](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48486451720): **5 passed, 0 failed, 0 skipped** in headless Chromium. It exercises intro skip/replay/Escape and focus restoration; all five labs and scene controls; buddy allocation/coalescing; stale and cross-shelf handle rejection; typed record stride/payload/slot offset; shelf relocation and handle preservation; deferred backing-region release; keyboard focus visibility; and a narrow 390px viewport.
-- [Sith Policy run 48486451680](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48486451680): passed; the repository remains on exactly `development` and `master`.
-- [DataWarehouse Pages run 48486452050](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48486452050): Memory Observatory assembled, structurally validated, and uploaded as a Pages artifact. Validation includes all five lab/control groups, inline JavaScript syntax, HTML structure, Jazz Hands signature, and local-link audit. The `deploy` job was skipped; no public deployment is claimed.
+- [DataWarehouse Tests run 48947594483](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48947594483): **104 passed, 0 failed, 0 skipped on Ubuntu and Windows** (.NET 10). Both builds and test jobs succeeded. The Ubuntu job also completed package packing, restored/compiled/executed an external consumer against the locally packed `1.0.0` validation package, and uploaded the package artifact. The package was **not published**.
+- [Browser acceptance run 48947594412](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48947594412): **5 passed, 0 failed, 0 skipped** in headless Chromium. It exercises intro skip/replay/Escape and focus restoration; all five labs and scene controls; buddy allocation/coalescing; stale and cross-shelf handle rejection; typed record stride/payload/slot offset; shelf relocation and handle preservation; deferred backing-region release; keyboard focus visibility; and a narrow 390px viewport.
+- [Sith Policy run 48947594446](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48947594446): passed; the repository remains on exactly `development` and `master`.
+- [DataWarehouse Pages run 48947594685](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48947594685): Memory Observatory assembled, structurally validated, and uploaded as a Pages artifact. Validation includes all five lab/control groups, inline JavaScript syntax, HTML structure, Jazz Hands signature, and local-link audit. The `deploy` job was skipped; no public deployment is claimed.
 
-Subsequent README and verification-document alignment commits are documentation-only follow-ups and are deliberately not described as verified by the runs above. Their exact-head workflows must finish before they can replace this evidence checkpoint. The Pages workflow remains artifact-only unless an owner-authorized deployment is explicitly requested.
+The native allocation failure tests use an internal-only provider seam; the public API remains unchanged and no public allocator/provider abstraction is exposed. Managed metadata allocation failure and warehouse owner-registration allocation failure remain explicit gaps. Documentation-only follow-ups after this implementation revision are not represented as verified by the runs above; their own exact-head workflows must finish before they can replace this checkpoint.
 
 The 512-shelf stress regression proves only the independent-shelf concurrency contract on the tested Ubuntu/Windows x64 runners. It does not imply concurrent mutation safety within a shelf. The browser suite is an interaction/accessibility smoke test, not a complete WCAG audit or a cross-browser/device matrix. The five browser labs remain deterministic teaching models, not live runtime telemetry. The type inspector switches between two illustrative record layouts to explain generic slot stride and byte offsets; those are not library-provided application types. The C# suite remains the authority for storage behavior.
 
