@@ -117,7 +117,7 @@ Console.WriteLine(warehouse.ShelfCount); // 1
 // The warehouse disposes remaining shelves, then closes the shared lake.
 ```
 
-The exact allocation and reclamation behavior is verified in the DataLake and DataShelf contract tests and the warehouse lifecycle tests.
+The exact allocation and reclamation behavior is verified in the DataLake and DataShelf contract tests, plus [dedicated warehouse ownership lifecycle tests](../../tests/TheSingularityWorkshop.DataWarehouse.Tests/DataWarehouseOwnershipTests.cs). These tests assert active `ShelfCount` transitions, immediate unregistration, idempotent disposal, aggregate shutdown, and zero outstanding native allocation/reservation accounting.
 
 ## 05 — Choose your next step
 
