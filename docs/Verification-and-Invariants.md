@@ -110,12 +110,14 @@ Concurrent mutation of one shelf remains unsupported and requires external synch
 
 ## 05 Latest CI evidence
 
-The latest fully verified development revision is the documentation and README alignment commit `ec1e2fe5bb1605a5b2acc0fdf95e87f64c12f782`. All four repository workflows completed successfully against that exact commit:
+The latest fully verified development revision recorded here is `964a9de14e67570e1f45ee94b3c727c237a355e6`. All four repository workflows completed successfully against that exact commit:
 
 - [DataWarehouse Tests run 48486451764](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48486451764): **102 passed, 0 failed, 0 skipped on Ubuntu and Windows** (.NET 10). Both builds and test jobs succeeded. The Ubuntu job also completed package packing, restored/compiled/executed an external consumer against the locally packed `1.0.0` validation package, and uploaded the package artifact. The package was **not published**.
 - [Browser acceptance run 48486451720](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48486451720): **5 passed, 0 failed, 0 skipped** in headless Chromium. It exercises intro skip/replay/Escape and focus restoration; all five labs and scene controls; buddy allocation/coalescing; stale and cross-shelf handle rejection; typed record stride/payload/slot offset; shelf relocation and handle preservation; deferred backing-region release; keyboard focus visibility; and a narrow 390px viewport.
 - [Sith Policy run 48486451680](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48486451680): passed; the repository remains on exactly `development` and `master`.
 - [DataWarehouse Pages run 48486452050](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/48486452050): Memory Observatory assembled, structurally validated, and uploaded as a Pages artifact. Validation includes all five lab/control groups, inline JavaScript syntax, HTML structure, Jazz Hands signature, and local-link audit. The `deploy` job was skipped; no public deployment is claimed.
+
+Subsequent README and verification-document alignment commits are documentation-only follow-ups and are deliberately not described as verified by the runs above. Their exact-head workflows must finish before they can replace this evidence checkpoint. The Pages workflow remains artifact-only unless an owner-authorized deployment is explicitly requested.
 
 The 512-shelf stress regression proves only the independent-shelf concurrency contract on the tested Ubuntu/Windows x64 runners. It does not imply concurrent mutation safety within a shelf. The browser suite is an interaction/accessibility smoke test, not a complete WCAG audit or a cross-browser/device matrix. The five browser labs remain deterministic teaching models, not live runtime telemetry. The type inspector switches between two illustrative record layouts to explain generic slot stride and byte offsets; those are not library-provided application types. The C# suite remains the authority for storage behavior.
 
