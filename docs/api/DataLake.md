@@ -85,6 +85,7 @@ Directly disposing the publicly exposed lake while shelves are active is support
 - Shared mutation of one shelf remains externally synchronized.
 - Region free-list and allocation-map capacity is reserved before mutating buddy state, reducing the chance of partially applied allocator transitions if managed metadata growth fails.
 - Native region allocation failure raises `OutOfMemoryException`; managed metadata allocation may also fail before native reservation.
+- The native allocation boundary is injectable only through an internal test seam; no allocator/provider abstraction is exposed in the public API. A deterministic failure test verifies that a null native allocation leaves the lake's region set and byte accounting unchanged and never frees an unowned pointer.
 - Checked page-count, region-size, and byte-accounting conversions reject unsupported extents rather than silently wrapping.
 
 The lake does not promise lock-free allocation, a fixed latency, NUMA placement, GPU registration, persistence, crash recovery, or cross-process address stability.
