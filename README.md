@@ -78,7 +78,7 @@ Current implementation includes shared backing regions, buddy page splitting/coa
 
 *Source-checked lifecycle summary. The detailed sequence and caveats live in [DataShelf lifecycle](docs/UML/DataShelf-Lifecycle.md).*
 
-It does **not** currently promise thread-safe concurrent mutation, variable-size allocation, persistence, serialization, compaction, GPU interop, or general-purpose object-database behavior.
+Its concurrency contract is **independent shelf ownership**: separate shelves may be processed in parallel, while concurrent mutation or mutable tracking operations on the same shelf require caller-provided synchronization. The lake serializes allocation, reclamation, accounting, and disposal; that does not make a shelf's slot operations thread-safe. The library does not currently provide variable-size allocation, persistence, serialization, compaction, GPU interop, or general-purpose object-database behavior.
 
 ## 04 See it in a minute
 
