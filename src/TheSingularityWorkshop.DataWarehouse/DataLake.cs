@@ -3,6 +3,25 @@ using System.Runtime.InteropServices;
 
 namespace TheSingularityWorkshop.DataWarehouse;
 
+internal interface IDataLakeNativeMemory
+{
+    nint AllocateAligned(nuint byteCount, nuint alignment);
+    void FreeAligned(nint address);
+}
+
+internal sealed unsafe class NativeDataLakeMemory : IDataLakeNativeMemory
+{
+    public static NativeDataLakeMemory Instance { get; } = new();
+
+    private NativeDataLakeMemory() { }
+
+    public nint AllocateAligned(nuint byteCount, nuint alignment) =>
+        (nint)NativeMemory.AlignedAlloc(byteCount, alignment);
+
+    public void FreeAligned(nint address) =>
+        NativeMemory.AlignedFree((void*)address);
+}
+
 /// <summary>
 /// Owns shared, page-aligned native backing regions and allocates contiguous page runs to shelves.
 /// </summary>
@@ -14,6 +33,7 @@ namespace TheSingularityWorkshop.DataWarehouse;
 public sealed unsafe class DataLake : IDisposable
 {
     private readonly object _allocationGate = new();
+    private readonly IDataLakeNativeMemory _nativeMemory;
     private readonly List<DataLakeRegion> _regions = [];
     private readonly int _regionPageCount;
     private long _allocatedBytes;
@@ -45,12 +65,19 @@ public sealed unsafe class DataLake : IDisposable
     public bool IsDisposed => Volatile.Read(ref _disposed) != 0;
 
     public DataLake(int pageSize = 4096, int regionSize = 4 * 1024 * 1024)
+        : this(pageSize, regionSize, NativeDataLakeMemory.Instance)
     {
+    }
+
+    internal DataLake(int pageSize, int regionSize, IDataLakeNativeMemory nativeMemory)
+    {
+        ArgumentNullException.ThrowIfNull(nativeMemory);
         if (pageSize < 64 || (pageSize & (pageSize - 1)) != 0)
             throw new ArgumentOutOfRangeException(nameof(pageSize), "Page size must be a power of two and at least 64 bytes.");
         if (regionSize < pageSize || (regionSize & (regionSize - 1)) != 0 || regionSize % pageSize != 0)
             throw new ArgumentOutOfRangeException(nameof(regionSize), "Region size must be a power of two, at least one page, and a multiple of page size.");
 
+        _nativeMemory = nativeMemory;
         PageSize = pageSize;
         RegionSize = regionSize;
         _regionPageCount = regionSize / pageSize;
@@ -79,7 +106,7 @@ public sealed unsafe class DataLake : IDisposable
             var regionPages = NextPowerOfTwo(Math.Max(_regionPageCount, Math.Max(requiredPages, alignmentPages)));
             var regionBytes = checked((long)PageSize * regionPages);
             var nextReservedBytes = checked(ReservedBytes + regionBytes);
-            var newRegion = new DataLakeRegion(PageSize, regionPages);
+            var newRegion = new DataLakeRegion(PageSize, regionPages, _nativeMemory);
             try
             {
                 _regions.Add(newRegion);
@@ -182,6 +209,7 @@ internal readonly unsafe struct DataLakeAllocation
 internal sealed unsafe class DataLakeRegion : IDisposable
 {
     private readonly byte* _baseAddress;
+    private readonly IDataLakeNativeMemory _nativeMemory;
     private readonly HashSet<int>[] _freeBlocks;
     private readonly Dictionary<int, int> _allocatedBlocks = [];
     private int _disposed;
@@ -191,11 +219,13 @@ internal sealed unsafe class DataLakeRegion : IDisposable
     public int MaxOrder { get; }
     public nuint ReservedBytes { get; }
 
-    public DataLakeRegion(int pageSize, int pageCount)
+    public DataLakeRegion(int pageSize, int pageCount, IDataLakeNativeMemory nativeMemory)
     {
+        ArgumentNullException.ThrowIfNull(nativeMemory);
         if (pageCount <= 0 || (pageCount & (pageCount - 1)) != 0)
             throw new ArgumentOutOfRangeException(nameof(pageCount));
 
+        _nativeMemory = nativeMemory;
         PageSize = pageSize;
         PageCount = pageCount;
         MaxOrder = BitOperations.Log2((uint)pageCount);
@@ -208,7 +238,7 @@ internal sealed unsafe class DataLakeRegion : IDisposable
             _freeBlocks[order] = [];
         _freeBlocks[MaxOrder].Add(0);
 
-        _baseAddress = (byte*)NativeMemory.AlignedAlloc(ReservedBytes, ReservedBytes);
+        _baseAddress = (byte*)_nativeMemory.AllocateAligned(ReservedBytes, ReservedBytes);
         if (_baseAddress == null)
             throw new OutOfMemoryException($"Unable to reserve {ReservedBytes} bytes for a data-lake region.");
 
@@ -297,7 +327,7 @@ internal sealed unsafe class DataLakeRegion : IDisposable
         if (_allocatedBlocks.Count != 0)
             throw new InvalidOperationException("A data-lake region cannot be released while page allocations remain outstanding.");
         if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
-        NativeMemory.AlignedFree(_baseAddress);
+        _nativeMemory.FreeAligned((nint)_baseAddress);
     }
 
     private void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
