@@ -97,7 +97,7 @@ The current test suite exercises:
 - Random allocate/free interleaving across multiple regions with live allocation overlap checks.
 - Concurrent creation/disposal of independent shelves, a 512-shelf simultaneous-live allocation/read/clean/dispose stress test with address non-overlap and accounting assertions, and aggregate disposal racing new shelf creation.
 
-Test sources: `tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs` covers shelf behavior and currently also contains DataWarehouse aggregate-lifecycle/race tests; `DataLakeContractTests.cs` covers shared-region allocation, deferred disposal, growth accounting, and region reuse; `DataLakeSizingTests.cs` covers pure sizing boundaries. The DataLake suite exists today; a separate `DataWarehouseContractTests.cs` would be a future organization improvement, not a missing test suite.
+Test sources: `tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs` covers shelf behavior and retains the warehouse creation/disposal race tests; [`DataWarehouseOwnershipTests.cs`](../tests/TheSingularityWorkshop.DataWarehouse.Tests/DataWarehouseOwnershipTests.cs) provides focused active-ownership-count, immediate-unregistration, idempotent-disposal, and aggregate-shutdown coverage; `DataLakeContractTests.cs` covers shared-region allocation, deferred disposal, growth accounting, and region reuse; `DataLakeSizingTests.cs` covers pure sizing boundaries.
 
 ## 04 Remaining verification before declaring the domain complete
 
