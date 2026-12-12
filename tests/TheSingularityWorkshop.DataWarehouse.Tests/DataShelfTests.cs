@@ -843,6 +843,57 @@ public sealed class DataShelfTests
     }
 
     [Fact]
+    public void EnsureCapacity_NativeReplacementAllocationFailurePreservesOriginalShelf()
+    {
+        var nativeMemory = new FailAfterFirstNativeMemory();
+        using var lake = new DataLake(4096, 4096, nativeMemory);
+        using var shelf = new DataShelf<Record>(lake, 1, 4096);
+
+        Assert.True(shelf.TryAllocate(out var handle));
+        shelf.GetRef(handle).Id = 8675309;
+        shelf.GetRef(handle).State = 17;
+        var originalAddress = shelf.BaseAddress;
+        var originalExtent = shelf.AllocatedBytes;
+
+        Assert.Throws<OutOfMemoryException>(() => shelf.EnsureCapacity(257));
+
+        Assert.Equal(2, nativeMemory.AllocationAttempts);
+        Assert.Equal(1, shelf.Capacity);
+        Assert.Equal(originalAddress, shelf.BaseAddress);
+        Assert.Equal(originalExtent, shelf.AllocatedBytes);
+        Assert.Equal(8675309, shelf.Read(handle).Id);
+        Assert.Equal(17, shelf.Read(handle).State);
+        Assert.Equal(1, lake.RegionCount);
+        Assert.Equal(originalExtent, lake.AllocatedBytes);
+        Assert.Equal(originalExtent, lake.ReservedBytes);
+        Assert.Equal(0, nativeMemory.FreeAttempts);
+
+        shelf.Dispose();
+        lake.Dispose();
+        Assert.Equal(1, nativeMemory.FreeAttempts);
+    }
+
+    private sealed class FailAfterFirstNativeMemory : IDataLakeNativeMemory
+    {
+        public int AllocationAttempts { get; private set; }
+        public int FreeAttempts { get; private set; }
+
+        public nint AllocateAligned(nuint byteCount, nuint alignment)
+        {
+            AllocationAttempts++;
+            return AllocationAttempts == 1
+                ? NativeDataLakeMemory.Instance.AllocateAligned(byteCount, alignment)
+                : 0;
+        }
+
+        public void FreeAligned(nint address)
+        {
+            FreeAttempts++;
+            NativeDataLakeMemory.Instance.FreeAligned(address);
+        }
+    }
+
+    [Fact]
     public void SharedLake_HighContentionShelfLifecyclePreservesIsolationAndAccounting()
     {
         using var warehouse = new DataWarehouse(4096, 1024 * 1024);
