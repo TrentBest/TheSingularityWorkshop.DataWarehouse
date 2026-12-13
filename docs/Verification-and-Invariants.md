@@ -160,3 +160,15 @@ The focused warehouse ownership tests and their API-documentation link were adde
 - [Pages artifact #108](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49022557751): Memory Observatory assembled and validated; artifact uploaded; deploy job skipped.
 
 A subsequent verification-inventory-only documentation correction is [commit 717b1a6](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/717b1a6216f17d7934b7a7471345810779a991cb). It changes no source or tests; the four runs above are evidence for the immediately preceding source/test candidate, not a claim that the documentation-only follow-up itself was rerun.
+
+
+## 08 Mixed typed shelf isolation regression evidence — 2026-12-12
+
+The mixed-type shared-lake regression was added in [source/test commit a48e4f8](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/a48e4f89e585e8c619ccce688e860aec144823ce). All four repository workflows completed successfully against that exact source/test candidate:
+
+- [DataWarehouse Tests #303](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49073812536): Ubuntu and Windows test jobs passed. Ubuntu also completed package packing and the external-consumer smoke test; the package was not published.
+- [Browser acceptance #44](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49073812522): **5 passed, 0 failed**, headless Chromium.
+- [Sith Policy #312](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49073812525): passed.
+- [Pages artifact #111](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49073812766): Memory Observatory assembled and validated; artifact uploaded; deploy job skipped.
+
+The follow-up API contract clarification is [commit bd03cfa](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/bd03cfa7b6dbbfe390a8eb0227b92fc8112240f3); the verification narrative update is [commit 935a48f](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/935a48fe1c63f57cfa40a948ba30bfcb26293bd0). Both are documentation-only and do not change source or tests. The runs above are exact evidence for a48e4f8, not a claim that those earlier runs tested later documentation commits.
