@@ -951,6 +951,54 @@ public sealed class DataShelfTests
         Assert.True(warehouse.Lake.RegionCount > 0);
     }
 
+    [Fact]
+    public void MixedRecordTypesAndPageAlignmentsRemainIsolatedAcrossSharedLakeAndGrowth()
+    {
+        using var warehouse = new DataWarehouse(4096, 65536);
+        using var records = warehouse.CreateShelf<Record>(96, pageSize: 4096);
+        using var counters = warehouse.CreateShelf<long>(96, pageSize: 8192);
+
+        Assert.Equal(1, warehouse.Lake.RegionCount);
+        Assert.Equal(0, (long)records.BaseAddress % records.PageSize);
+        Assert.Equal(0, (long)counters.BaseAddress % counters.PageSize);
+
+        var recordHandles = new DataHandle[96];
+        var counterHandles = new DataHandle[96];
+        for (var index = 0; index < 96; index++)
+        {
+            Assert.True(records.TryAllocate(out recordHandles[index]));
+            Assert.True(counters.TryAllocate(out counterHandles[index]));
+            records.GetRef(recordHandles[index]).Id = 100_000 + index;
+            records.GetRef(recordHandles[index]).State = index * 3;
+            counters.GetRef(counterHandles[index]) = 9_000_000L + index;
+        }
+
+        Assert.Throws<InvalidOperationException>(() => counters.Read(recordHandles[0]));
+        Assert.Throws<InvalidOperationException>(() => records.Read(counterHandles[0]));
+
+        var counterAddress = counters.BaseAddress;
+        var counterAllocation = counters.AllocatedBytes;
+        Assert.True(records.MarkClean(recordHandles[0]));
+        records.EnsureCapacity(257);
+
+        Assert.Equal(257, records.Capacity);
+        Assert.True(records.IsAlive(recordHandles[0]));
+        Assert.False(records.IsDirty(recordHandles[0]));
+        Assert.Equal(100_000, records.Read(recordHandles[0]).Id);
+        Assert.Equal(0, records.Read(recordHandles[0]).State);
+        Assert.Equal(counterAddress, counters.BaseAddress);
+        Assert.Equal(counterAllocation, counters.AllocatedBytes);
+
+        for (var index = 0; index < 96; index++)
+        {
+            Assert.Equal(100_000 + index, records.Read(recordHandles[index]).Id);
+            Assert.Equal(index * 3, records.Read(recordHandles[index]).State);
+            Assert.Equal(9_000_000L + index, counters.Read(counterHandles[index]));
+        }
+
+        Assert.Equal(records.AllocatedBytes + counters.AllocatedBytes, warehouse.Lake.AllocatedBytes);
+    }
+
     private static long SetAndRead(DataShelf<Record> shelf, DataHandle handle, long value)
     {
         shelf.GetRef(handle).Id = value;
