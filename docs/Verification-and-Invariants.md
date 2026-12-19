@@ -172,3 +172,10 @@ The mixed-type shared-lake regression was added in [source/test commit a48e4f8](
 - [Pages artifact #111](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/49073812766): Memory Observatory assembled and validated; artifact uploaded; deploy job skipped.
 
 The follow-up API contract clarification is [commit bd03cfa](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/bd03cfa7b6dbbfe390a8eb0227b92fc8112240f3); the verification narrative update is [commit 935a48f](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/935a48fe1c63f57cfa40a948ba30bfcb26293bd0). Both are documentation-only and do not change source or tests. The runs above are exact evidence for a48e4f8, not a claim that those earlier runs tested later documentation commits.
+
+
+## 09 Page-size and record-stride boundary matrix — 2026-12-19
+
+The ByteShelf_ExactPageAndFirstSpillUseExpectedBuddyExtents and Int64Shelf_ExactPageAndFirstSpillUseExpectedBuddyExtents theories exercise 64-byte, 4-KiB, 8-KiB, and 16-KiB configured page/alignment units. For each geometry they compare an exact-one-page payload with the first payload that exceeds one page, assert the expected one-page versus two-page buddy extents, verify base-address alignment, and reconcile the two live allocations against lake accounting.
+
+This is a deterministic boundary matrix for byte and 64-bit record strides. It does not establish OS virtual-memory page semantics, cache-line alignment, architecture diversity, or performance. The configured page size remains the allocator's logical minimum allocation/alignment unit.
