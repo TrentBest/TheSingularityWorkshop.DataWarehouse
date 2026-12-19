@@ -106,7 +106,7 @@ This contract does not claim lock-free or thread-safe shared-shelf access. Highe
 
 Current tests cover page alignment and extent rounding, large records, an exact-page/first-spill boundary matrix for byte and 64-bit records at 64-byte, 4-KiB, 8-KiB, and 16-KiB alignment units, allocation/liveness/dirty state, zeroed reuse, read-only access, repeated dirty transitions, stale generations, capacity exhaustion, cross-shelf and invalid handles, bitmap word boundaries, dirty-slot copy buffers, shelf growth and handle preservation, disposal, shared-region allocation, buddy coalescing, region reuse, oversized regions, and deferred lake disposal.
 
-See [DataShelfTests.cs](../../tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs) and [DataLake allocation contract](DataLake.md).
+The exact-page/first-spill matrix passed on [source/test revision e330579](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/e330579d82f006bb413815f2d8482bd02e50d555): 115 tests passed with zero failures or skips on both Ubuntu and Windows under .NET 10. See [DataShelfTests.cs](../../tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs), [DataLake allocation contract](DataLake.md), and the [exact CI run](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50540860967).
 
 Performance comparisons live in the [benchmark repository](https://github.com/TrentBest/TheSingularityWorkshop.Benchmarks.DataWarehouse). Do not infer measured speed from the complexity table.
 
