@@ -104,7 +104,7 @@ This contract does not claim lock-free or thread-safe shared-shelf access. Highe
 
 ## 07 Verification
 
-Current tests cover page alignment and extent rounding, large records, allocation/liveness/dirty state, zeroed reuse, read-only access, repeated dirty transitions, stale generations, capacity exhaustion, cross-shelf and invalid handles, bitmap word boundaries, dirty-slot copy buffers, shelf growth and handle preservation, disposal, shared-region allocation, buddy coalescing, region reuse, oversized regions, and deferred lake disposal.
+Current tests cover page alignment and extent rounding, large records, an exact-page/first-spill boundary matrix for byte and 64-bit records at 64-byte, 4-KiB, 8-KiB, and 16-KiB alignment units, allocation/liveness/dirty state, zeroed reuse, read-only access, repeated dirty transitions, stale generations, capacity exhaustion, cross-shelf and invalid handles, bitmap word boundaries, dirty-slot copy buffers, shelf growth and handle preservation, disposal, shared-region allocation, buddy coalescing, region reuse, oversized regions, and deferred lake disposal.
 
 See [DataShelfTests.cs](../../tests/TheSingularityWorkshop.DataWarehouse.Tests/DataShelfTests.cs) and [DataLake allocation contract](DataLake.md).
 
