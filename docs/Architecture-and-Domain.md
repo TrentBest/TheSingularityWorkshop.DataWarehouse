@@ -101,7 +101,7 @@ For a slot `i` in a shelf:
 recordAddress(i) = baseAddress + i * sizeof(T)
 ```
 
-The shelf requests `capacity × sizeof(T)` bytes from the lake. The buddy allocator assigns a power-of-two block of base pages large enough for both the payload and requested alignment. The allocation base is aligned; individual records are not separately padded to page or cache-line boundaries. A record may span more than one page. The buddy block may include internal padding beyond the requested payload.
+The shelf requests `capacity × sizeof(T)` bytes from the lake. The buddy allocator assigns a power-of-two block of base pages large enough for both the payload and requested alignment. The allocation base is aligned; individual records are not separately padded to page or cache-line boundaries. A record may span more than one page. The buddy block may include internal padding beyond the requested payload. The deterministic boundary matrix exercises exact-page and first-spill payloads for byte and 64-bit record strides at 64-byte, 4-KiB, 8-KiB, and 16-KiB configured alignment units; these are logical allocator units, not claims about the host operating system's virtual-memory page size.
 
 Record payloads are unmanaged and contiguous. Free-stack entries, generations, alive bits, and dirty bits are side-band metadata; they are not stored inside `T`.
 
