@@ -1006,4 +1006,45 @@ public sealed class DataShelfTests
     }
 
     private static long ReadValue(DataShelf<Record> shelf, DataHandle handle) => shelf.Read(handle).Id;
+    [Theory]
+    [InlineData(64)]
+    [InlineData(4096)]
+    [InlineData(8192)]
+    [InlineData(16384)]
+    public void ByteShelf_ExactPageAndFirstSpillUseExpectedBuddyExtents(int pageSize)
+    {
+        using var warehouse = new DataWarehouse(pageSize, checked(pageSize * 4));
+        using var exact = warehouse.CreateShelf<byte>(pageSize);
+        using var spill = warehouse.CreateShelf<byte>(pageSize + 1);
+
+        Assert.Equal((long)pageSize, exact.PayloadBytes);
+        Assert.Equal((long)pageSize, exact.AllocatedBytes);
+        Assert.Equal(pageSize + 1L, spill.PayloadBytes);
+        Assert.Equal(pageSize * 2L, spill.AllocatedBytes);
+        Assert.Equal(0, (long)exact.BaseAddress % pageSize);
+        Assert.Equal(0, (long)spill.BaseAddress % pageSize);
+        Assert.Equal(exact.AllocatedBytes + spill.AllocatedBytes, warehouse.Lake.AllocatedBytes);
+    }
+
+    [Theory]
+    [InlineData(64)]
+    [InlineData(4096)]
+    [InlineData(8192)]
+    [InlineData(16384)]
+    public void Int64Shelf_ExactPageAndFirstSpillUseExpectedBuddyExtents(int pageSize)
+    {
+        using var warehouse = new DataWarehouse(pageSize, checked(pageSize * 4));
+        var recordsPerPage = pageSize / sizeof(long);
+        using var exact = warehouse.CreateShelf<long>(recordsPerPage);
+        using var spill = warehouse.CreateShelf<long>(recordsPerPage + 1);
+
+        Assert.Equal((long)pageSize, exact.PayloadBytes);
+        Assert.Equal((long)pageSize, exact.AllocatedBytes);
+        Assert.Equal(pageSize + (long)sizeof(long), spill.PayloadBytes);
+        Assert.Equal(pageSize * 2L, spill.AllocatedBytes);
+        Assert.Equal(0, (long)exact.BaseAddress % pageSize);
+        Assert.Equal(0, (long)spill.BaseAddress % pageSize);
+        Assert.Equal(exact.AllocatedBytes + spill.AllocatedBytes, warehouse.Lake.AllocatedBytes);
+    }
+
 }
