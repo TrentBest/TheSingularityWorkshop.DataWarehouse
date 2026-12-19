@@ -179,3 +179,15 @@ The follow-up API contract clarification is [commit bd03cfa](https://github.com/
 The ByteShelf_ExactPageAndFirstSpillUseExpectedBuddyExtents and Int64Shelf_ExactPageAndFirstSpillUseExpectedBuddyExtents theories exercise 64-byte, 4-KiB, 8-KiB, and 16-KiB configured page/alignment units. For each geometry they compare an exact-one-page payload with the first payload that exceeds one page, assert the expected one-page versus two-page buddy extents, verify base-address alignment, and reconcile the two live allocations against lake accounting.
 
 This is a deterministic boundary matrix for byte and 64-bit record strides. It does not establish OS virtual-memory page semantics, cache-line alignment, architecture diversity, or performance. The configured page size remains the allocator's logical minimum allocation/alignment unit.
+
+
+## 10 Page-size and record-stride boundary matrix — exact CI evidence — 2026-12-19
+
+The source/test revision is [e330579d82f006bb413815f2d8482bd02e50d555](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/e330579d82f006bb413815f2d8482bd02e50d555). All four repository workflows completed successfully against this exact revision:
+
+- [DataWarehouse Tests #50540860967](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50540860967): **115 passed, 0 failed, 0 skipped on Ubuntu and Windows** (.NET 10). Ubuntu package packing and external-consumer smoke test passed; the package was not published.
+- [Browser acceptance #50540860958](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50540860958): passed in headless Chromium.
+- [Sith Policy #50540860966](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50540860966): passed; exactly two branches remain, development and master.
+- [Pages artifact #50540861270](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50540861270): Memory Observatory assembled and validated; artifact uploaded; deploy job skipped.
+
+The later documentation-only commits record this evidence and do not change the tested source/test revision. No NuGet package was published and no Pages deployment occurred.
