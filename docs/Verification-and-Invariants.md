@@ -191,3 +191,17 @@ The source/test revision is [e330579d82f006bb413815f2d8482bd02e50d555](https://g
 - [Pages artifact #50540861270](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50540861270): Memory Observatory assembled and validated; artifact uploaded; deploy job skipped.
 
 The later documentation-only commits record this evidence and do not change the tested source/test revision. No NuGet package was published and no Pages deployment occurred.
+
+
+## 11 Initial native-region reservation rollback — exact CI evidence — 2026-12-19
+
+The source/test revision is [9bf435afaedfecf9e0e6d15d64b7e78ca09b5ce2](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/commit/9bf435afaedfecf9e0e6d15d64b7e78ca09b5ce2). The new deterministic test forces the first native backing-region reservation to fail, verifies that region membership and reserved/allocated accounting remain zero and that no unowned pointer is freed, then retries successfully and verifies the resulting allocation is reclaimed exactly once when the lake closes.
+
+All four repository workflows completed successfully against this exact revision:
+
+- [DataWarehouse Tests #50567351510](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50567351510): **116 passed, 0 failed, 0 skipped on Ubuntu and Windows** (.NET 10). Ubuntu package packing and external-consumer smoke test passed; the package was not published.
+- [Browser acceptance #50567351464](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50567351464): passed in headless Chromium.
+- [Sith Policy #50567351577](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50567351577): passed.
+- [Pages artifact #50567351693](https://github.com/TrentBest/TheSingularityWorkshop.DataWarehouse/actions/runs/50567351693): Memory Observatory assembled and validated; deployment remained skipped.
+
+The change is test-only. It adds no public API, changes no package version, and does not claim a Pages deployment or NuGet publication.
