@@ -1047,4 +1047,54 @@ public sealed class DataShelfTests
         Assert.Equal(exact.AllocatedBytes + spill.AllocatedBytes, warehouse.Lake.AllocatedBytes);
     }
 
+
+    [Fact]
+    public void LakeInitialRegionAllocationFailureLeavesNoReservationAndAllowsRetry()
+    {
+        var nativeMemory = new FailFirstNativeMemory();
+        using var lake = new DataLake(4096, 16384, nativeMemory);
+
+        Assert.Throws<OutOfMemoryException>(() => lake.AllocateAligned(4096, 4096));
+
+        Assert.Equal(1, nativeMemory.AllocationAttempts);
+        Assert.Equal(0, nativeMemory.FreeAttempts);
+        Assert.Equal(0, lake.RegionCount);
+        Assert.Equal(0, lake.ReservedBytes);
+        Assert.Equal(0, lake.AllocatedBytes);
+
+        var allocation = lake.AllocateAligned(4096, 4096);
+        Assert.Equal(2, nativeMemory.AllocationAttempts);
+        Assert.Equal(1, lake.RegionCount);
+        Assert.Equal(16384, lake.ReservedBytes);
+        Assert.Equal(4096, lake.AllocatedBytes);
+
+        lake.FreeAligned(allocation);
+        Assert.Equal(0, lake.AllocatedBytes);
+        lake.Dispose();
+
+        Assert.Equal(1, nativeMemory.FreeAttempts);
+        Assert.Equal(0, lake.RegionCount);
+        Assert.Equal(0, lake.ReservedBytes);
+    }
+
+    private sealed class FailFirstNativeMemory : IDataLakeNativeMemory
+    {
+        public int AllocationAttempts { get; private set; }
+        public int FreeAttempts { get; private set; }
+
+        public nint AllocateAligned(nuint byteCount, nuint alignment)
+        {
+            AllocationAttempts++;
+            return AllocationAttempts == 1
+                ? 0
+                : NativeDataLakeMemory.Instance.AllocateAligned(byteCount, alignment);
+        }
+
+        public void FreeAligned(nint address)
+        {
+            FreeAttempts++;
+            NativeDataLakeMemory.Instance.FreeAligned(address);
+        }
+    }
+
 }
